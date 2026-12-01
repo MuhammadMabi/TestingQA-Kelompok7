@@ -1,13 +1,13 @@
-Feature ID,Feature,Scenario ID,Test Case ID,Coverage		
-F-01,Authentication,TS-01,"TC-001	 TC-002",Covered	
-F-03,Chart of Accounts,TS-02,"TC-003	 TC-004	 TC-018",Covered
-F-05,Accounting Period,TS-03,"TC-005	 TC-006",Covered	
-F-06,General Journal,TS-04,TC-007,Covered		
-F-08,Journal Balance Validation,TS-05,"TC-008	 TC-009",Covered	
-F-09,Journal Posting,TS-06,TC-010,Covered		
-F-10,General Ledger,TS-07,TC-011,Covered		
-F-11,Trial Balance,TS-08,TC-012,Covered		
-F-12,Profit and Loss,TS-09,TC-013,Covered		
-F-13,Balance Sheet,TS-10,TC-014,Covered		
-F-16,Role-Based Access Control,TS-11,"TC-015	 TC-016",Covered	
-F-17,Audit Logs,TS-12,TC-017,Covered		
+Feature ID,Feature,Scenario ID,Test Case ID,Coverage
+F-01,Authentication,TS-01,"TC-001; TC-002",Covered
+F-03,Chart of Accounts,TS-02,"TC-003; TC-004; TC-018",Covered
+F-05,Accounting Period,TS-03,"TC-005; TC-006",Covered
+F-06,General Journal,TS-04,TC-007,Covered
+F-08,Journal Balance Validation,TS-05,"TC-008; TC-009",Covered
+F-09,Journal Posting,TS-06,TC-010,Covered
+F-10,General Ledger,TS-07,TC-011,Covered
+F-11,Trial Balance,TS-08,TC-012,Covered
+F-12,Profit and Loss,TS-09,TC-013,Covered
+F-13,Balance Sheet,TS-10,TC-014,Covered
+F-16,Role-Based Access Control,TS-11,"TC-015; TC-016",Covered
+F-17,Audit Logs,TS-12,TC-017,Covered
