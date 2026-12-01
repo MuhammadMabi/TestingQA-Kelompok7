@@ -1,6 +1,3 @@
-
-# Test Cases
-
 ## Tujuan
 
 Test Case digunakan untuk memverifikasi fungsi dan business rules utama FAMS berdasarkan Test Scenario dan Test Data yang telah ditentukan.
@@ -32,5 +29,3 @@ Test Case digunakan untuk memverifikasi fungsi dan business rules utama FAMS ber
 - **Fail** - Actual Result tidak sesuai dengan Expected Result.
 - **Blocked** - Test Case tidak dapat dijalankan.
 - **Not Executed** - Test Case belum dijalankan.
-
-Actual Result, Status, Evidence, dan Defect ID dicatat pada [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md).
