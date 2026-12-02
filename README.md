@@ -271,9 +271,6 @@ TestingQA-Kelompok7/
 ├── 10-test-summary/
 │   └── test-summary-report.md
 │
-├── docs/
-│   └── screenshots/
-│
 ├── .gitignore
 │
 └── README.md
