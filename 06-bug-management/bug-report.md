@@ -1,131 +1,162 @@
-# BUG REPORT
+# Bug Report
 
-## 1. Informasi Proyek
+## 1. Tujuan
 
-| Informasi | Keterangan |
-|---|---|
-| Project | Jetprint.id - Software Testing & QA |
-| Object Under Test | Jetprint.id |
-| Testing Method | Black Box Testing |
-| Testing Approach | Functional Testing |
-| Role | Execution & Defect Coordinator |
-| Tester | Muhammad Gifary Nezar |
+Dokumen ini mencatat defect yang ditemukan selama pengujian **Financial Accounting Management System (FAMS)** beserta penyebab, perbaikan, dan hasil retesting.
 
-## 2. Tujuan Bug Report
+Hasil awal pengujian dapat dilihat pada [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md).
 
-Dokumen ini digunakan untuk mencatat, mengidentifikasi, dan mendokumentasikan defect yang ditemukan selama proses pengujian website Jetprint.id.
+## 2. Ringkasan Defect
 
-Setiap defect harus berdasarkan hasil pengujian aktual, dianalisis, dan didukung oleh evidence yang relevan.
+| Defect ID | Test Case ID | Judul | Severity | Status |
+|---|---|---|---|---|
+| BUG-001 | TC-016 | Auditor tidak dapat melihat General Journal berstatus Draft | Medium | Closed |
+| BUG-002 | TC-018 | Sub-parent tidak dapat dipilih sebagai parent pada Chart of Accounts | Medium | Closed |
+| BUG-003 | TC-017 | Journal Posting tercatat sebagai UPDATE pada Audit Logs | Medium | Closed |
 
-## 3. Defect Summary
+## 3. Detail Defect
 
-| Keterangan | Jumlah |
-|---|---:|
-| Total Defect Terverifikasi | 0 |
-| Critical | 0 |
-| High | 0 |
-| Medium | 0 |
-| Low | 0 |
-| Open | 0 |
-| Fixed | 0 |
-| Retest | 0 |
-| Closed | 0 |
-| Reopened | 0 |
-
-**Catatan:** Belum terdapat defect yang terverifikasi berdasarkan hasil pengujian yang telah dilakukan. Jumlah ini dapat diperbarui apabila ditemukan defect pada pengujian berikutnya.
-
-## 4. Hasil Analisis Pengujian
-
-### TC09 – Validasi Jumlah Pesanan Kosong
+### BUG-001 - Auditor Tidak Dapat Melihat General Journal Draft
 
 | Informasi | Keterangan |
 |---|---|
-| Test Case ID | TC09 |
-| Fitur | Pemesanan / Jumlah Pesanan |
-| Status Pengujian | BLOCKED |
-| Hasil Pengamatan | Kolom jumlah pesanan tidak dapat dikosongkan atau diubah menjadi 0 melalui antarmuka website. |
-| Analisis | Skenario pengujian tidak dapat dilanjutkan sesuai langkah yang ditentukan. |
-| Status Defect | Belum ditetapkan sebagai defect terverifikasi. |
+| Defect ID | BUG-001 |
+| Test Case ID | TC-016 |
+| Modul | General Journal |
+| Severity | Medium |
+| Status | Closed |
 
-**Kesimpulan:**
+**Deskripsi**
 
-TC09 belum dapat diselesaikan sesuai skenario pengujian karena nilai jumlah pesanan tetap berada pada angka 1. Kondisi ini perlu dikonfirmasi lebih lanjut sebelum dinyatakan sebagai defect.
+Auditor tidak dapat membuka General Journal yang masih berstatus Draft meskipun Auditor seharusnya memiliki akses View tanpa hak Edit.
 
-## 5. Format Dokumentasi Defect
+**Root Cause**
 
-Apabila ditemukan defect yang telah diverifikasi, gunakan format berikut:
+Tombol untuk mengakses Journal Entry hanya tersedia di dalam pengecekan permission `journal-edit`. Pengguna yang tidak memiliki permission tersebut tidak mendapatkan tombol untuk membuka detail jurnal.
 
-### BUG-XXX
+**Perbaikan**
 
-| Informasi | Keterangan |
-|---|---|
-| Bug ID | BUG-XXX |
-| Bug Title | Diisi sesuai masalah yang ditemukan |
-| Related Test Case | ID test case terkait |
-| Module / Feature | Fitur yang mengalami masalah |
-| Environment | Browser dan sistem operasi |
-| Severity | Critical / High / Medium / Low |
-| Priority | Diisi berdasarkan urgensi perbaikan |
-| Status | Open |
+Sebelum perbaikan, hanya pengguna dengan permission `journal-edit` yang memperoleh tombol **Edit**.
 
-#### Precondition
-Kondisi awal sebelum pengujian dilakukan.
+Setelah perbaikan, pengguna dengan permission `journal-edit` tetap memperoleh tombol **Edit**, sedangkan pengguna tanpa permission tersebut memperoleh tombol **View**.
 
-#### Steps to Reproduce
-1. Langkah pertama.
-2. Langkah kedua.
-3. Langkah ketiga.
+Keduanya menggunakan route Journal Entry yang sama, tetapi tampilan dan tindakan pengguna dibedakan berdasarkan permission.
 
-#### Expected Result
-Hasil yang seharusnya terjadi.
+**Evidence**
 
-#### Actual Result
-Hasil aktual yang ditemukan.
+- **Before Fix:** [./screenshots/BUG-001-before.png](./screenshots/BUG-001-before.png)
+- **After Fix:** [./screenshots/BUG-001-after.png](./screenshots/BUG-001-after.png)
 
-#### Evidence
-Screenshot pendukung yang menunjukkan defect.
+**Retest**
 
-#### Recommendation
-Saran perbaikan berdasarkan hasil analisis.
+TC-016 dijalankan kembali menggunakan role Auditor.
+
+**Hasil Retest**
+
+Auditor dapat membuka dan melihat General Journal berstatus Draft tanpa memperoleh tombol Edit.
+
+**Status Akhir:** **Closed**
 
 ---
 
-## 6. Defect Status
+### BUG-002 - Sub-Parent Tidak Dapat Dipilih sebagai Parent pada Chart of Accounts
 
-| Status | Description |
+| Informasi | Keterangan |
 |---|---|
-| Open | Defect telah dilaporkan dan belum diperbaiki. |
-| Fixed | Developer menyatakan defect telah diperbaiki. |
-| Retest | Defect sedang diuji ulang. |
-| Closed | Defect telah diverifikasi dan dinyatakan selesai. |
-| Reopened | Defect masih terjadi setelah perbaikan. |
+| Defect ID | BUG-002 |
+| Test Case ID | TC-018 |
+| Modul | Chart of Accounts |
+| Severity | Medium |
+| Status | Closed |
 
-## 7. Severity Classification
+**Deskripsi**
 
-| Severity | Description |
+Account yang berada pada level sub-parent tidak tersedia sebagai pilihan Parent Account saat membuat Chart of Account baru.
+
+**Root Cause**
+
+Query Parent Account hanya mengambil account dengan `parent_id` bernilai `null`. Akibatnya, hanya root account yang tersedia sebagai Parent Account.
+
+**Perbaikan**
+
+Filter `whereNull('parent_id')` dihapus dari query Parent Account.
+
+Query setelah perbaikan mengambil seluruh account aktif dan mengurutkannya berdasarkan `account_code`. Dengan demikian, root account maupun account pada level sub-parent dapat digunakan sebagai Parent Account.
+
+**Evidence**
+
+- **Before Fix:** [./screenshots/BUG-002-before.png](./screenshots/BUG-002-before.png)
+- **After Fix:** [./screenshots/BUG-002-after.png](./screenshots/BUG-002-after.png)
+
+**Retest**
+
+TC-018 dijalankan kembali dengan membuka form Chart of Accounts dan memilih account pada level sub-parent.
+
+**Hasil Retest**
+
+Account aktif pada level sub-parent berhasil ditampilkan dan dapat dipilih sebagai Parent Account.
+
+**Status Akhir:** **Closed**
+
+---
+
+### BUG-003 - Journal Posting Tercatat sebagai UPDATE pada Audit Logs
+
+| Informasi | Keterangan |
 |---|---|
-| Critical | Masalah sangat serius yang menghambat fungsi utama website. |
-| High | Masalah besar yang mengganggu fungsi penting. |
-| Medium | Masalah yang mengganggu sebagian fungsi. |
-| Low | Masalah kecil dengan dampak terbatas. |
+| Defect ID | BUG-003 |
+| Test Case ID | TC-017 |
+| Modul | Audit Logs |
+| Severity | Medium |
+| Status | Closed |
 
-## 8. Evidence Documentation
+**Deskripsi**
 
-Screenshot defect yang ditemukan akan disimpan pada folder:
+Aktivitas posting Journal Entry tercatat pada Audit Logs menggunakan action `UPDATE`, bukan action `POST`.
 
-`06-bug-reports/screenshots/`
+**Root Cause**
 
-Contoh penamaan file:
-- BUG-001-before.png
-- BUG-001-actual.png
-- BUG-001-after.png
+Pemanggilan `AuditLog::record()` pada proses Journal Posting menggunakan nilai action `UPDATE`.
 
-Setiap screenshot harus memiliki keterkaitan dengan Bug ID yang dicatat.
+**Perbaikan**
 
-## 9. Kesimpulan
+Action pada `AuditLog::record()` diubah dari `UPDATE` menjadi `POST`.
 
-Berdasarkan pengujian yang telah dilakukan, belum terdapat defect yang dapat ditetapkan sebagai bug terverifikasi.
+Dengan perubahan tersebut, aktivitas posting jurnal dapat dibedakan dari aktivitas update Journal Entry biasa pada Audit Logs.
 
-TC09 masih berstatus BLOCKED karena skenario pengujian tidak dapat dilakukan sesuai test case. Kondisi tersebut akan dianalisis lebih lanjut sebelum ditetapkan sebagai defect.
+**Evidence**
 
-Dokumen bug report akan diperbarui apabila ditemukan masalah baru atau terdapat hasil retesting dari tim pengembang.
+- **Before Fix:** [./screenshots/BUG-003-before.png](./screenshots/BUG-003-before.png)
+- **After Fix:** [./screenshots/BUG-003-after.png](./screenshots/BUG-003-after.png)
+
+**Retest**
+
+TC-017 dijalankan kembali dengan melakukan posting Journal Entry yang valid dan memeriksa Audit Logs.
+
+**Hasil Retest**
+
+Aktivitas Journal Posting berhasil tercatat pada Audit Logs menggunakan action `POST`.
+
+**Status Akhir:** **Closed**
+
+## 4. Hasil Perbaikan dan Retesting
+
+| Defect ID | Test Case ID | Initial Result | Retest Result | Final Status |
+|---|---|---|---|---|
+| BUG-001 | TC-016 | Fail | Pass | Closed |
+| BUG-002 | TC-018 | Fail | Pass | Closed |
+| BUG-003 | TC-017 | Fail | Pass | Closed |
+
+Seluruh defect berhasil diperbaiki dan Test Case terkait telah dijalankan kembali.
+
+Hasil retesting menunjukkan **3 dari 3 defect berhasil diperbaiki**, sehingga seluruh defect berstatus **Closed**.
+
+## 5. Kesimpulan
+
+Sebanyak **3 defect** ditemukan pada tahap Test Execution yang berkaitan dengan akses General Journal, struktur Chart of Accounts, dan pencatatan Audit Logs.
+
+Perbaikan dilakukan pada kontrol tampilan berdasarkan permission, query Parent Account, dan action pencatatan Audit Log.
+
+Setelah perbaikan, **TC-016, TC-017, dan TC-018** dijalankan kembali dan seluruhnya menghasilkan status **Pass**.
+
+Dengan demikian, seluruh defect yang tercatat pada Bug Management telah berhasil diperbaiki dan ditutup.
