@@ -169,6 +169,8 @@ Hasil:
 Test plan dan evidence:
 
 - [./tests/performance/fams-performance.jmx](./tests/performance/fams-performance.jmx)
+- [./tests/performance/screenshots/jmeter-result-tree.png](./tests/performance/screenshots/jmeter-result-tree.png)
+- [./tests/performance/screenshots/jmeter-aggregate-report.png](./tests/performance/screenshots/jmeter-aggregate-report.png)
 - [./tests/performance/screenshots/jmeter-summary.png](./tests/performance/screenshots/jmeter-summary.png)
 
 Seluruh **20 samples berhasil diproses dengan Error Rate 0.00%**.
