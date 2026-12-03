@@ -1,52 +1,121 @@
+
 # Unit Testing
 
-## 1. Overview
-Unit Testing merupakan proses pengujian terhadap bagian terkecil dari suatu program, seperti function, method, atau modul, untuk memastikan setiap komponen bekerja sesuai dengan fungsi yang telah ditentukan.
+## 1. Pengertian
 
-Pada sistem Financial Accounting Management System (FAMS), Unit Testing dilakukan untuk memastikan setiap fungsi utama berjalan dengan benar sebelum digabungkan dengan komponen lainnya.
+Unit Testing merupakan proses pengujian terhadap bagian terkecil dari program, seperti function atau method, untuk memastikan setiap komponen menghasilkan output sesuai dengan logika yang telah ditentukan.
 
-## 2. Objectives
-- Memastikan setiap fungsi program berjalan sesuai kebutuhan.
-- Menemukan kesalahan pada bagian kecil program.
-- Memastikan hasil pengolahan data sesuai dengan yang diharapkan.
-- Mengurangi risiko kesalahan ketika sistem digunakan secara keseluruhan.
-- Mempermudah proses pemeliharaan dan perbaikan sistem.
+Pada Financial Accounting Management System (FAMS), Unit Testing difokuskan pada pemeriksaan logika keseimbangan antara total debit dan total kredit pada Journal Entry.
 
-## 3. Scope of Testing
-Pengujian unit difokuskan pada beberapa fungsi utama FAMS:
-- Authentication: Fungsi validasi username dan password.
-- Account Management: Fungsi pengelolaan akun dan Chart of Accounts.
-- Journal Entry: Fungsi pencatatan dan validasi jurnal.
-- Accounting Period: Fungsi pemeriksaan periode akuntansi.
-- User Permission: Fungsi pemeriksaan hak akses pengguna.
+## 2. Tujuan
 
-## 4. Unit Test Scenarios
+- Memastikan perhitungan total debit dan kredit berjalan dengan benar.
+- Memastikan jurnal dengan nilai debit dan kredit yang sama dinyatakan balanced.
+- Memastikan jurnal dengan nilai debit dan kredit berbeda dinyatakan unbalanced.
+- Menemukan kesalahan logika pada proses validasi jurnal.
+- Mempermudah pemeriksaan fungsi sebelum digunakan dalam proses pengujian yang lebih luas.
 
-| Test ID | Test Scenario | Expected Result |
+## 3. Ruang Lingkup Pengujian
+
+Unit Testing pada FAMS difokuskan pada fungsi Journal Balance Validation.
+
+Pengujian mencakup:
+
+- Perhitungan total nilai debit.
+- Perhitungan total nilai kredit.
+- Perbandingan total debit dan kredit.
+- Pemeriksaan hasil validasi jurnal.
+
+## 4. Tools Pengujian
+
+| Tools | Fungsi |
+|---|---|
+| PHPUnit | Menjalankan pengujian unit secara otomatis |
+| PHP | Bahasa pemrograman yang digunakan |
+| Laravel | Framework aplikasi FAMS |
+| JournalBalanceTest.php | File pengujian logika keseimbangan jurnal |
+
+## 5. Unit Test Scenarios
+
+| Unit Test ID | Test Scenario | Expected Result |
 |---|---|---|
-| UT-01 | Memvalidasi username dan password yang benar | Menghasilkan status login berhasil |
-| UT-02 | Memvalidasi password yang salah | Menghasilkan status login gagal |
-| UT-03 | Menambahkan akun dengan data lengkap | Data akun berhasil diproses |
-| UT-04 | Menambahkan akun dengan kode duplikat | Sistem menolak data duplikat |
-| UT-05 | Menghitung total debit dan kredit jurnal | Nilai debit dan kredit sesuai perhitungan |
-| UT-06 | Memeriksa jurnal dengan debit dan kredit seimbang | Jurnal dinyatakan valid |
-| UT-07 | Memeriksa jurnal dengan nilai tidak seimbang | Jurnal dinyatakan tidak valid |
-| UT-08 | Memeriksa periode akuntansi yang berstatus Open | Transaksi dapat diproses |
-| UT-09 | Memeriksa periode akuntansi yang berstatus Closed | Transaksi ditolak |
+| UT-001 | Total debit sama dengan total kredit | Fungsi menghasilkan nilai True atau balanced |
+| UT-002 | Total debit tidak sama dengan total kredit | Fungsi menghasilkan nilai False atau unbalanced |
 
-## 5. Testing Method
-Unit Testing dilakukan dengan menguji setiap fungsi secara terpisah menggunakan data pengujian yang telah disiapkan.
+## 6. Implementasi Pengujian
 
-Setiap fungsi diberikan input tertentu, kemudian hasil aktual dibandingkan dengan hasil yang diharapkan.
+Pengujian dilakukan menggunakan PHPUnit melalui file `JournalBalanceTest.php`.
 
-Pengujian dapat dilakukan menggunakan unit testing framework yang sesuai dengan bahasa pemrograman yang digunakan dalam pengembangan FAMS.
+Fungsi yang diperiksa menggunakan perhitungan total debit dan kredit dengan `array_sum()`, kemudian membandingkan kedua nilai setelah pembulatan dua angka desimal.
 
-## 6. Expected Results
-- Setiap fungsi menghasilkan output yang sesuai.
-- Validasi data berjalan dengan benar.
-- Perhitungan debit dan kredit menghasilkan nilai yang tepat.
-- Kesalahan pada setiap unit dapat ditemukan lebih awal.
-- Setiap modul dapat bekerja sesuai tanggung jawabnya.
+Logika pemeriksaan:
 
-## 7. Conclusion
-Unit Testing membantu memastikan setiap komponen dalam FAMS berfungsi dengan baik secara individual. Pengujian ini juga membantu mengurangi kesalahan program sebelum dilakukan pengujian pada tingkat integrasi maupun sistem secara keseluruhan.
+```php
+$totalDebit = array_sum(
+    array_column($lines, 'debit')
+);
+
+$totalCredit = array_sum(
+    array_column($lines, 'credit')
+);
+
+return round($totalDebit, 2) === round($totalCredit, 2);
+```
+
+### 6.1 UT-001 - Balanced Journal
+
+Data pengujian:
+
+| Komponen | Nilai |
+|---|---:|
+| Debit | Rp1.000.000 |
+| Kredit | Rp1.000.000 |
+
+Expected Result:
+
+Fungsi menghasilkan nilai True karena total debit sama dengan total kredit.
+
+### 6.2 UT-002 - Unbalanced Journal
+
+Data pengujian:
+
+| Komponen | Nilai |
+|---|---:|
+| Debit | Rp1.000.000 |
+| Kredit | Rp900.000 |
+
+Expected Result:
+
+Fungsi menghasilkan nilai False karena total debit tidak sama dengan total kredit.
+
+## 7. Hasil Pengujian
+
+Berdasarkan dokumentasi Automation Testing, hasil pengujian PHPUnit adalah:
+
+| Unit Test ID | Pengujian | Status |
+|---|---|---|
+| UT-001 | Total debit sama dengan total kredit | Pass |
+| UT-002 | Total debit berbeda dengan total kredit | Pass |
+| **Total** | **2 pengujian** | **2 Pass** |
+
+Persentase keberhasilan:
+
+**Pass Rate = 2 / 2 × 100% = 100%**
+
+Evidence pengujian:
+
+- [JournalBalanceTest.php](../08-automation-testing/tests/phpunit/JournalBalanceTest.php)
+- [PHPUnit Result](../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png)
+
+## 8. Kesimpulan
+
+Unit Testing pada FAMS dilakukan menggunakan PHPUnit untuk memeriksa logika keseimbangan debit dan kredit pada Journal Entry.
+
+Berdasarkan hasil yang didokumentasikan, dua pengujian berhasil dijalankan dengan status Pass. Hasil ini menunjukkan bahwa fungsi pembanding yang diuji dapat membedakan kondisi jurnal seimbang dan tidak seimbang.
+
+## 9. Referensi Internal
+
+- [Test Plan](../03-test-plan/test-plan.md)
+- [Test Cases](../04-test-design/test-cases.md)
+- [Automation Testing](../08-automation-testing/README.md)
+- [JournalBalanceTest.php](../08-automation-testing/tests/phpunit/JournalBalanceTest.php)
