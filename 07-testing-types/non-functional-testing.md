@@ -29,7 +29,7 @@ Non-Functional Testing ini tidak mencakup stress testing berskala besar, penetra
 
 ## Referensi
 
-- [Performance Testing](./performance-testing.md)
-- [Security Testing](./security-testing.md)
-- [Test Plan](../03-test-plan/test-plan.md)
-- [Automation Testing](../08-automation-testing/README.md)
+- [./performance-testing.md](./performance-testing.md)
+- [./security-testing.md](./security-testing.md)
+- [../03-test-plan/test-plan.md](../03-test-plan/test-plan.md)
+- [../08-automation-testing/README.md](../08-automation-testing/README.md)
