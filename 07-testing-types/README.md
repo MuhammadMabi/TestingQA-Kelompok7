@@ -7,6 +7,7 @@ Folder ini berisi dokumentasi pendekatan, level, dan jenis pengujian yang ditera
 | Testing Approach | Dokumentasi | Fokus |
 |---|---|---|
 | Black Box Testing | [./black-box-testing.md](./black-box-testing.md) | Menguji fungsi berdasarkan input dan output tanpa berfokus pada implementasi internal. |
+| Grey Box Testing | [./grey-box-testing.md](./grey-box-testing.md) | Memverifikasi konsistensi data antara antarmuka aplikasi dan database MySQL. |
 | White Box Testing | [./white-box-testing.md](./white-box-testing.md) | Menganalisis implementasi source code untuk mengidentifikasi penyebab defect dan melakukan perbaikan. |
 
 ## Jenis dan Level Pengujian
@@ -45,14 +46,15 @@ Evidence pengujian tambahan tersedia pada:
 Pengujian FAMS mencakup pengujian dari beberapa perspektif:
 
 1. **Black Box Testing** digunakan untuk memverifikasi perilaku aplikasi berdasarkan input dan output.
-2. **White Box Testing** digunakan ketika melakukan root cause analysis dan perbaikan source code terhadap defect.
-3. **Unit Testing** menggunakan PHPUnit untuk memverifikasi logic keseimbangan Journal Entry.
-4. **Functional dan Integration Testing** digunakan untuk memverifikasi fungsi serta hubungan antar modul akuntansi.
-5. **Negative Testing** digunakan untuk menguji kondisi seperti credential invalid, duplicate account, closed period, dan unbalanced journal.
-6. **RBAC dan Security Testing** digunakan untuk memverifikasi Authentication, Authorization, role, dan permission.
-7. **Performance Testing** menggunakan Apache JMeter terhadap deployment FAMS dengan 10 virtual users dan menghasilkan 20 samples dengan Error Rate 0.00%.
-8. **Regression Testing** dilakukan setelah perbaikan BUG-001, BUG-002, dan BUG-003.
-9. **Automation Testing** menggunakan Cypress pada 6 Test Case yang dipilih dan seluruh automated test menghasilkan status Pass.
+2. **Grey Box Testing** digunakan untuk memverifikasi konsistensi data antara antarmuka aplikasi dan database MySQL, khususnya pada proses Journal Posting.
+3. **White Box Testing** digunakan ketika melakukan root cause analysis dan perbaikan source code terhadap defect.
+4. **Unit Testing** menggunakan PHPUnit untuk memverifikasi logic keseimbangan Journal Entry.
+5. **Functional dan Integration Testing** digunakan untuk memverifikasi fungsi serta hubungan antar modul akuntansi.
+6. **Negative Testing** digunakan untuk menguji kondisi seperti credential invalid, duplicate account, closed period, dan unbalanced journal.
+7. **RBAC dan Security Testing** digunakan untuk memverifikasi Authentication, Authorization, Route Protection, role, dan permission. Seluruh 4 Security Test Scenario menghasilkan status Pass.
+8. **Performance Testing** menggunakan Apache JMeter terhadap deployment FAMS dengan 10 virtual users dan menghasilkan 20 samples dengan Error Rate 0.00%.
+9. **Regression Testing** dilakukan setelah perbaikan BUG-001, BUG-002, dan BUG-003.
+10. **Automation Testing** menggunakan Cypress pada 6 Test Case yang dipilih dan seluruh automated test menghasilkan status Pass.
 
 ## Referensi Dokumentasi
 

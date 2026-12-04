@@ -26,6 +26,7 @@ Pengujian difokuskan pada fungsi dan business rules utama FAMS, meliputi:
 Pendekatan dan jenis pengujian yang diterapkan meliputi:
 
 - Black Box Testing
+- Grey Box Testing
 - White Box Testing
 - Unit Testing
 - Functional Testing

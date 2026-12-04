@@ -26,6 +26,7 @@ Pengujian mencakup fitur utama FAMS:
 Pendekatan dan metode yang digunakan meliputi:
 
 - **Black Box Testing**
+- **Grey Box Testing**
 - **White Box Testing**
 - **Unit Testing**
 - **Functional Testing**
@@ -39,6 +40,45 @@ Pendekatan dan metode yang digunakan meliputi:
 - **Automation Testing**
 
 Teknik seperti **Equivalence Partitioning** dan **Boundary Value Analysis** digunakan pada fitur yang memiliki kelompok data dan batas nilai yang sesuai.
+
+## Alur Pengujian (QA Lifecycle)
+
+Alur Software Testing & Quality Assurance pada **Financial Accounting Management System (FAMS)** menggambarkan proses pengujian mulai dari perencanaan hingga penyusunan laporan akhir.
+
+```mermaid
+flowchart TD
+    A["Test Planning"] --> B["Test Design"]
+    B --> C["Test Execution"]
+    C --> D{"Test Result"}
+
+    D -->|Pass| E["Test Summary"]
+    D -->|Fail| F["Defect Reporting"]
+
+    F --> G["Bug Fixing"]
+    G --> H["Retesting"]
+    H --> I{"Retest Result"}
+
+    I -->|Fail| G
+    I -->|Pass| J["Regression Testing"]
+
+    J --> K{"Regression Result"}
+    K -->|Fail| F
+    K -->|Pass| E
+
+    E --> L["Final Test Report"]
+```
+
+### Penjelasan Alur
+
+1. **Test Planning:** Menentukan tujuan, ruang lingkup, metode, dan environment pengujian.
+2. **Test Design:** Menyusun Test Scenario, Test Case, Test Data, dan Traceability Matrix.
+3. **Test Execution:** Menjalankan Test Case dan membandingkan Actual Result dengan Expected Result.
+4. **Defect Reporting:** Mencatat ketidaksesuaian hasil pengujian.
+5. **Bug Fixing:** Melakukan perbaikan berdasarkan defect yang ditemukan.
+6. **Retesting:** Menguji kembali fungsi yang telah diperbaiki.
+7. **Regression Testing:** Memastikan perubahan tidak mengganggu fungsi terkait.
+8. **Test Summary:** Merangkum hasil pengujian dan status defect.
+9. **Final Test Report:** Mendokumentasikan hasil akhir kegiatan QA.
 
 ## 4. Tools Pengujian
 
