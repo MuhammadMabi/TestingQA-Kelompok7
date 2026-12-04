@@ -27,7 +27,7 @@ Dengan demikian, validasi dan business rules pada fitur yang diuji berjalan sesu
 
 ## Referensi
 
-- [Test Scenarios](../02-test-design/test-scenarios.md)
-- [Test Cases](../03-test-design/test-cases.md)
-- [Test Execution Report](../05-test-execution/test-execution-report.md)
-- [Bug Report](../06-bug-management/bug-report.md)
+- [../04-test-design/test-scenarios.md](../04-test-design/test-scenarios.md)
+- [../04-test-design/test-cases.md](../04-test-design/test-cases.md)
+- [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
+- [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md)
