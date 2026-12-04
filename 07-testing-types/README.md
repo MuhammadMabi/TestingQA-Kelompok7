@@ -56,14 +56,14 @@ Pengujian FAMS mencakup pengujian dari beberapa perspektif:
 
 ## Referensi Dokumentasi
 
-- [Test Plan](../03-test-plan/test-plan.md)
-- [Test Scenarios](../04-test-design/test-scenarios.md)
-- [Test Cases](../04-test-design/test-cases.md)
-- [Test Data](../04-test-design/test-data.csv)
-- [Requirements Traceability Matrix](../04-test-design/requirements-traceability-matrix.csv)
-- [Test Execution Report](../05-test-execution/test-execution-report.md)
-- [Bug Report](../06-bug-management/bug-report.md)
-- [Automation Testing](../08-automation-testing/README.md)
-- [Test Summary Report](../10-test-summary/test-summary-report.md)
+- [../03-test-plan/test-plan.md](../03-test-plan/test-plan.md)
+- [../04-test-design/test-scenarios.md](../04-test-design/test-scenarios.md)
+- [../04-test-design/test-cases.md](../04-test-design/test-cases.md)
+- [../04-test-design/test-data.csv](../04-test-design/test-data.csv)
+- [../04-test-design/requirements-traceability-matrix.csv](../04-test-design/requirements-traceability-matrix.csv)
+- [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
+- [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md)
+- [../08-automation-testing/README.md](../08-automation-testing/README.md)
+- [../10-test-summary/test-summary-report.md](../10-test-summary/test-summary-report.md)
 
 Dokumentasi pada folder ini merangkum penerapan setiap jenis pengujian, sedangkan hasil detail, evidence, source test, defect, perbaikan, dan retesting mengacu pada dokumen pengujian terkait.
