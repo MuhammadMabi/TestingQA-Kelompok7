@@ -9,30 +9,13 @@
 
 ## Tentang Proyek
 
-Repository ini berisi dokumentasi dan kegiatan pengujian perangkat lunak terhadap **Financial Accounting Management System (FAMS)**, yaitu aplikasi akuntansi berbasis web yang dikembangkan menggunakan Laravel untuk mendukung pengelolaan transaksi dan penyusunan laporan keuangan.
+Repository ini berisi dokumentasi kegiatan **Software Testing & Quality Assurance** terhadap **Financial Accounting Management System (FAMS)**, yaitu aplikasi akuntansi berbasis web yang dikembangkan menggunakan Laravel sebagai studi kasus pada **PT Dinamika Solusi Informatika**.
 
-Aplikasi digunakan sebagai objek pengujian atas nama **PT Dinamika Solusi Informatika** dan dapat diakses melalui:
+Deployment aplikasi tersedia pada [FAMS - PT Dinamika Solusi Informatika](https://fams.dinamika-si.com).
 
-**[https://fams.dinamika-si.com](https://fams.dinamika-si.com)**
+Pelaksanaan pengujian utama dilakukan pada **local development environment**, sehingga data dan aktivitas testing tidak memengaruhi environment deployment.
 
-Proyek pengujian ini dibuat untuk memenuhi tugas mata kuliah **Testing dan QA Perangkat Lunak** pada semester 7, Program Studi Teknik Informatika, Universitas Pamulang.
-
-## Tujuan Proyek
-
-Proyek ini bertujuan untuk:
-
-- Memverifikasi kesesuaian fungsi aplikasi dengan kebutuhan sistem akuntansi.
-- Memastikan proses pencatatan transaksi mengikuti prinsip double-entry accounting.
-- Memastikan total debit dan kredit pada jurnal selalu seimbang.
-- Menguji validasi input, business rules, dan kontrol akses pengguna.
-- Memastikan transaksi yang telah diposting menghasilkan informasi keuangan yang sesuai.
-- Mengidentifikasi, mencatat, dan mengelola defect yang ditemukan.
-- Menyusun dan menjalankan test scenario serta test case.
-- Mendokumentasikan hasil pengujian secara terstruktur.
-- Melakukan regression testing terhadap fitur yang telah diperbaiki.
-- Menerapkan automation testing pada fungsi yang sesuai.
-- Menerapkan referensi standar IEEE dan ISO/IEC/IEEE yang relevan.
-- Melakukan wawancara dengan profesional yang memiliki pengalaman di bidang Software Testing atau Quality Assurance.
+Proyek ini dibuat untuk memenuhi tugas mata kuliah **Testing dan QA Perangkat Lunak** pada semester 7, Program Studi Teknik Informatika, Universitas Pamulang.
 
 ## Objek Pengujian
 
@@ -40,188 +23,192 @@ Proyek ini bertujuan untuk:
 |---|---|
 | Nama Aplikasi | Financial Accounting Management System |
 | Akronim | FAMS |
-| Website | [https://fams.dinamika-si.com](https://fams.dinamika-si.com) |
-| Perusahaan | PT Dinamika Solusi Informatika |
+| Deployment | [https://fams.dinamika-si.com](https://fams.dinamika-si.com) |
+| Organisasi | PT Dinamika Solusi Informatika |
 | Jenis Aplikasi | Web-based Financial Accounting System |
 | Framework | Laravel |
 | Database | MySQL |
 | Platform | Web |
-| Metode Utama | Black Box Testing dan Functional Testing |
-| Kategori Proyek | Akademik |
-| Test Level | System Testing |
-| Test Environment | Web Application Testing Environment |
+| Test Environment | Local Development |
+| Test URL | http://127.0.0.1:8000 |
+| Automation Tool | Cypress |
+| Kategori | Akademik |
+
+Detail objek pengujian tersedia pada [./01-object-under-test/application-overview.md](./01-object-under-test/application-overview.md) dan [./01-object-under-test/feature-list.csv](./01-object-under-test/feature-list.csv).
 
 ## Deskripsi Aplikasi
 
-**Financial Accounting Management System (FAMS)** merupakan aplikasi berbasis web yang digunakan untuk mengelola proses pencatatan akuntansi, mulai dari pengaturan Chart of Accounts, tahun fiskal, periode akuntansi, pencatatan jurnal, posting transaksi, hingga penyusunan laporan keuangan.
+**Financial Accounting Management System (FAMS)** digunakan untuk mendukung proses pencatatan transaksi hingga penyusunan laporan keuangan.
 
-Aplikasi menerapkan prinsip **double-entry accounting**, sehingga setiap jurnal harus memiliki jumlah debit dan kredit yang seimbang sebelum dapat diposting. Transaksi yang telah diposting digunakan sebagai sumber data General Ledger, Trial Balance, Profit and Loss, dan Balance Sheet.
+FAMS menerapkan prinsip **double-entry accounting**, sehingga jurnal harus memiliki total debit dan kredit yang seimbang sebelum dapat diposting.
 
-FAMS juga memiliki pengelolaan pengguna berbasis **Role-Based Access Control (RBAC)**, audit trail, pengaturan aplikasi, dan dashboard untuk menyajikan ringkasan aktivitas keuangan.
+Transaksi yang telah diposting digunakan sebagai sumber data untuk **General Ledger, Trial Balance, Profit and Loss, dan Balance Sheet**.
 
-## Pengguna Aplikasi
+Aplikasi juga menerapkan **Role-Based Access Control (RBAC)** serta Audit Logs untuk mengontrol akses dan mencatat aktivitas penting pengguna.
 
-FAMS memiliki beberapa kelompok pengguna:
+## Tujuan Pengujian
 
-| Role | Tanggung Jawab Utama |
-|---|---|
-| Administrator | Mengelola pengguna, role, permission, konfigurasi, dan seluruh fungsi aplikasi |
-| Finance Staff | Membuat dan mengelola jurnal sebelum diposting |
-| Finance Manager | Melakukan review, mengelola periode, dan memposting jurnal |
-| Auditor | Melihat transaksi, laporan keuangan, dan audit log |
+Pengujian dilakukan untuk:
 
-Hak akses setiap pengguna ditentukan melalui role dan permission yang diberikan oleh Administrator.
+- Memverifikasi fungsi utama FAMS sesuai kebutuhan dan business rules.
+- Memastikan validasi debit dan kredit pada General Journal berjalan dengan benar.
+- Memastikan transaksi hanya dilakukan pada Accounting Period yang sesuai.
+- Memastikan Journal Posting terintegrasi dengan ledger dan laporan keuangan.
+- Memverifikasi akses berdasarkan role dan permission.
+- Mengidentifikasi, memperbaiki, dan melakukan retesting terhadap defect.
+- Melakukan Regression Testing setelah perbaikan.
+- Menerapkan Automation Testing menggunakan Cypress.
+- Mendokumentasikan proses Software Testing & QA secara terstruktur.
 
 ## Ruang Lingkup Pengujian
 
-Pengujian difokuskan pada fitur-fitur berikut:
+Pengujian utama mencakup:
 
-- Authentication dan logout.
-- Dashboard dan ringkasan aktivitas keuangan.
-- Chart of Accounts.
-- Fiscal Year.
-- Accounting Period.
-- General Journal.
-- Journal Entry Lines.
-- Validasi keseimbangan debit dan kredit.
-- Journal posting.
-- General Ledger.
-- Trial Balance.
-- Profit and Loss.
-- Balance Sheet.
-- User Management.
-- Roles and Permissions.
-- Role-Based Access Control.
-- Audit Logs.
-- Application Settings.
-- User Profile.
-- Validasi input dan business rules.
-- Tampilan responsif pada browser desktop dan mobile.
+- Authentication
+- Chart of Accounts
+- Accounting Period
+- General Journal
+- Journal Balance Validation
+- Journal Posting
+- General Ledger
+- Trial Balance
+- Profit and Loss
+- Balance Sheet
+- Role-Based Access Control
+- Audit Logs
 
-## Aturan Bisnis Utama yang Diuji
+Daftar fitur aplikasi secara lengkap tersedia pada [./01-object-under-test/feature-list.csv](./01-object-under-test/feature-list.csv).
 
-Beberapa aturan bisnis penting dalam FAMS meliputi:
+## Pendekatan dan Jenis Pengujian
 
-1. Setiap jurnal harus memiliki minimal dua baris transaksi.
-2. Setiap baris jurnal hanya dapat memiliki nilai debit atau kredit, bukan keduanya.
-3. Total debit dan total kredit harus seimbang sebelum jurnal dapat diposting.
-4. Jurnal hanya dapat dibuat pada periode akuntansi yang masih terbuka.
-5. Hanya akun aktif dan akun posting yang dapat digunakan pada jurnal.
-6. Jurnal berstatus draft masih dapat diubah sesuai permission pengguna.
-7. Jurnal yang telah diposting tidak dapat diubah atau dihapus secara langsung.
-8. Hanya pengguna dengan permission `journal-post` yang dapat memposting jurnal.
-9. Laporan keuangan hanya menggunakan jurnal yang telah diposting.
-10. Setiap aktivitas penting harus tercatat pada Audit Logs.
-11. Menu, route, dan action harus mengikuti role dan permission pengguna.
-12. Pengguna tidak boleh menonaktifkan atau menghapus akun sendiri melalui User Management.
+Pendekatan, level, dan jenis testing yang diterapkan pada FAMS meliputi:
 
-## Metode Pengujian
+| Pengujian | Fokus | Tool |
+|---|---|---|
+| Black Box Testing | Memverifikasi input dan output aplikasi dari perspektif pengguna. | Manual Testing / Cypress |
+| Grey Box Testing | Memverifikasi konsistensi data antara antarmuka aplikasi dan database MySQL, khususnya pada proses Journal Posting. | Manual Testing / MySQL Database Client |
+| White Box Testing | Menganalisis source code untuk mengidentifikasi root cause dan melakukan perbaikan defect. | Laravel / PHP |
+| Unit Testing | Memverifikasi logic tertentu secara terisolasi. | PHPUnit |
+| Functional Testing | Memastikan fungsi aplikasi berjalan sesuai Expected Result. | Manual Testing / Cypress |
+| Integration Testing | Memastikan Journal, Posting, Ledger, dan Financial Reports saling terintegrasi. | Manual Testing |
+| Negative Testing | Menguji input dan kondisi yang tidak valid. | Manual Testing / Cypress |
+| Non-Functional Testing | Mengevaluasi aspek kualitas aplikasi di luar fungsi utama. | Apache JMeter / Security Test |
+| Performance Testing | Mengukur response time, throughput, dan error rate deployment FAMS. | Apache JMeter 5.6.3 |
+| Security Testing | Memverifikasi Authentication, Authorization, Route Protection, dan Permission Validation. | Laravel / Manual Security Test |
+| RBAC Testing | Memastikan akses pengguna sesuai role dan permission. | Manual Testing / Cypress |
+| Regression Testing | Memastikan defect telah diperbaiki tanpa mengganggu fungsi terkait. | Manual Testing / Cypress |
+| Automation Testing | Mengotomatisasi skenario pengujian yang stabil dan berulang. | Cypress |
 
-Metode pengujian yang digunakan meliputi:
+Detail penerapan setiap jenis pengujian tersedia pada [./07-testing-types/README.md](./07-testing-types/README.md).
 
-- **Black Box Testing**  
-  Menguji fungsi aplikasi berdasarkan input dan output tanpa bergantung pada detail implementasi internal.
+## Unit Testing
 
-- **Functional Testing**  
-  Memastikan setiap fitur bekerja sesuai kebutuhan dan business rules yang telah ditentukan.
+Unit Testing dilakukan menggunakan **PHPUnit** untuk memverifikasi business logic keseimbangan Journal Entry secara terisolasi.
 
-- **Integration Testing**  
-  Memastikan integrasi antara jurnal, Chart of Accounts, Accounting Period, General Ledger, dan laporan keuangan berjalan sesuai harapan.
+| Unit Test | Skenario | Expected Result |
+|---|---|---|
+| UT-001 | Total Debit = Total Credit | Journal dinyatakan balanced. |
+| UT-002 | Total Debit ≠ Total Credit | Journal dinyatakan unbalanced. |
 
-- **System Testing**  
-  Menguji FAMS sebagai satu kesatuan sistem dari perspektif pengguna.
+Implementasi PHPUnit tersedia pada [./08-automation-testing/tests/phpunit/JournalBalanceTest.php](./08-automation-testing/tests/phpunit/JournalBalanceTest.php).
 
-- **Equivalence Partitioning**  
-  Membagi data input ke dalam kelompok valid dan tidak valid.
+Evidence hasil pengujian tersedia pada [./08-automation-testing/tests/phpunit/screenshots/phpunit-result.png](./08-automation-testing/tests/phpunit/screenshots/phpunit-result.png).
 
-- **Boundary Value Analysis**  
-  Menguji nilai pada batas minimum, maksimum, sebelum batas, dan setelah batas.
+Detail Unit Testing tersedia pada [./07-testing-types/unit-testing.md](./07-testing-types/unit-testing.md).
 
-- **Negative Testing**  
-  Menguji respons aplikasi terhadap input tidak valid, akses tanpa izin, dan pelanggaran business rules.
+## Performance Testing
 
-- **Role-Based Access Testing**  
-  Memastikan setiap role hanya dapat mengakses menu, route, dan action sesuai permission.
+Performance Testing dilakukan menggunakan **Apache JMeter 5.6.3** terhadap deployment FAMS pada [https://fams.dinamika-si.com](https://fams.dinamika-si.com).
 
-- **Regression Testing**  
-  Memastikan perbaikan atau perubahan fitur tidak merusak fungsi yang sebelumnya telah berjalan.
+Pengujian menggunakan **10 virtual users**, ramp-up **10 detik**, dan 1 iteration untuk mengakses Login Page dan Application Root.
 
-- **User Acceptance Testing**  
-  Mengevaluasi kesesuaian fungsi aplikasi dengan kebutuhan penggunaan sistem akuntansi.
+| Scenario | Samples | Average | Min | Max | Error Rate | Throughput |
+|---|---:|---:|---:|---:|---:|---:|
+| PT-001 - Login Page | 10 | 433 ms | 176 ms | 1.509 ms | 0.00% | 1.1/sec |
+| PT-002 - Application Root | 10 | 713 ms | 208 ms | 4.861 ms | 0.00% | 57.4/min |
+| **Total** | **20** | **573 ms** | **176 ms** | **4.861 ms** | **0.00%** | **1.6/sec** |
 
-- **Automation Testing**  
-  Mengotomatisasi skenario yang stabil dan berulang menggunakan tools yang dipilih pada tahap automation testing.
+Seluruh **20 samples berhasil diproses tanpa error** dengan rata-rata response time keseluruhan **573 ms**.
 
-## Fokus Pengujian Kritis
+Performance Testing ini merupakan pengujian ringan dan tidak digunakan sebagai pengukuran kapasitas maksimum atau stress testing terhadap server.
 
-Prioritas pengujian diberikan pada area yang berpotensi memengaruhi integritas data keuangan:
+Dokumen dan evidence:
 
-| Area | Risiko Utama |
+- [./07-testing-types/performance-testing.md](./07-testing-types/performance-testing.md)
+- [./08-automation-testing/tests/performance/fams-performance.jmx](./08-automation-testing/tests/performance/fams-performance.jmx)
+- [./08-automation-testing/tests/performance/screenshots/jmeter-summary.png](./08-automation-testing/tests/performance/screenshots/jmeter-summary.png)
+
+## Security Testing
+
+Security Testing dilakukan untuk memverifikasi mekanisme **Authentication dan Authorization** pada FAMS.
+
+Cakupan pengujian meliputi:
+
+- akses halaman protected tanpa Authentication;
+- penolakan credential yang tidak valid;
+- pembatasan Journal Posting berdasarkan permission;
+- pembatasan akses terhadap fitur berdasarkan role;
+- Route Protection;
+- Permission Validation.
+
+Security Testing difokuskan pada kontrol akses aplikasi dan tidak mencakup penetration testing atau vulnerability assessment terhadap production environment.
+
+Detail pengujian tersedia pada [./07-testing-types/security-testing.md](./07-testing-types/security-testing.md).
+
+## Automation Testing
+
+Automation Testing menggunakan **Cypress** untuk End-to-End Testing terhadap skenario yang stabil dan berulang.
+
+| Automation ID | Test Case | Skenario | Result |
+|---|---|---|---|
+| AT-001 | TC-001 | Valid Login | Pass |
+| AT-002 | TC-002 | Invalid Login | Pass |
+| AT-003 | TC-009 | Unbalanced Journal | Pass |
+| AT-004 | TC-010 | Balanced Journal Posting | Pass |
+| AT-005 | TC-015 | Authorized Access | Pass |
+| AT-006 | TC-016 | Auditor View Draft Journal | Pass |
+
+Sebanyak **6 dari 6 automated test berhasil (100% Pass)**.
+
+Implementasi dan evidence Cypress tersedia pada [./08-automation-testing/README.md](./08-automation-testing/README.md).
+
+## Ringkasan Hasil Pengujian
+
+| Tahap Pengujian | Total | Pass | Fail | Hasil |
+|---|---:|---:|---:|---|
+| Initial Test Execution | 18 | 15 | 3 | 83,33% Pass |
+| Defect Retesting | 3 | 3 | 0 | 100% Pass |
+| Final Test Result | 18 | 18 | 0 | 100% Pass |
+| Cypress Automation | 6 | 6 | 0 | 100% Pass |
+| PHPUnit | 2 | 2 | 0 | 100% Pass |
+| JMeter Performance | 20 Samples | 20 | 0 | 0.00% Error |
+
+Pada pengujian awal ditemukan **3 defect**. Seluruh defect berhasil diperbaiki, dilakukan retesting, dan berstatus **Closed**.
+
+Setelah perbaikan, seluruh **18 Test Case menghasilkan status Pass**. Automation Testing menggunakan Cypress juga menghasilkan **6 dari 6 automated test Pass**, sedangkan Unit Testing menggunakan PHPUnit menghasilkan **2 dari 2 Unit Test Pass**.
+
+Performance Testing terhadap deployment FAMS menghasilkan **20 samples dengan Error Rate 0.00%** dan rata-rata response time keseluruhan **573 ms**.
+
+Ringkasan lengkap tersedia pada [./10-test-summary/test-summary-report.md](./10-test-summary/test-summary-report.md).
+
+## Dokumentasi Pengujian
+
+| Tahap | Dokumentasi |
 |---|---|
-| General Journal | Jurnal tidak seimbang atau baris transaksi tidak valid |
-| Journal Posting | Transaksi tidak valid masuk ke laporan keuangan |
-| Accounting Period | Transaksi dibuat pada periode yang sudah ditutup |
-| General Ledger | Saldo akun tidak sesuai dengan jurnal yang diposting |
-| Trial Balance | Total debit dan kredit tidak seimbang |
-| Profit and Loss | Pendapatan atau beban tidak dihitung dengan benar |
-| Balance Sheet | Persamaan aset, liabilitas, dan ekuitas tidak seimbang |
-| RBAC | Pengguna menjalankan action di luar kewenangannya |
-| Audit Logs | Aktivitas penting tidak tercatat |
-| User Management | Perubahan akses atau status pengguna tidak terkontrol |
-
-## Test Environment
-
-Pengujian **Financial Accounting Management System (FAMS)** dilakukan pada local development environment sebelum aplikasi digunakan pada environment deployment.
-
-| Komponen | Environment |
-|---|---|
-| Application | Financial Accounting Management System |
-| Organization | PT Dinamika Solusi Informatika |
-| Deployment URL | https://fams.dinamika-si.com |
-| Test Environment | Local Development Environment |
-| Test URL | http://127.0.0.1:8000 (localhost)|
-| Platform | Web |
-| Backend Framework | Laravel |
-| Database | MySQL |
-| Primary Browser | Google Chrome |
-| Additional Browser | Microsoft Edge |
-| Network | Localhost / Local Network |
-| Access | Testing accounts berdasarkan role |
-| Test Data | Data khusus pengujian |
-
-Pengujian utama dilakukan melalui **localhost** menggunakan environment pengembangan lokal. Testing menggunakan data khusus pengujian sehingga proses seperti pembuatan jurnal, posting jurnal, perubahan periode akuntansi, pengujian role dan permission, serta pengujian data keuangan tidak memengaruhi data pada environment deployment.
-
-Detail tambahan seperti versi browser, operating system, versi PHP, Laravel, MySQL, serta build atau commit aplikasi yang diuji akan dicatat pada saat test execution.
-
-## Test Data
-
-Test data yang digunakan antara lain:
-
-- Akun Administrator.
-- Akun Finance Staff.
-- Akun Finance Manager.
-- Akun Auditor.
-- Chart of Accounts khusus testing.
-- Fiscal Year dan Accounting Period khusus testing.
-- Jurnal seimbang.
-- Jurnal tidak seimbang.
-- Jurnal dengan baris debit dan kredit yang tidak valid.
-- Transaksi pada periode terbuka.
-- Transaksi pada periode tertutup.
-- Input form valid dan tidak valid.
-- Data nominal pada batas pengujian.
-- Credential valid dan invalid.
-
-Data produksi yang sensitif tidak digunakan sebagai test data. Bukti pengujian harus menyembunyikan password, token, dan informasi rahasia lainnya.
-
-## Referensi
-
-Pengujian menggunakan konsep dan dokumentasi yang relevan dari standar berikut:
-
-- ISO/IEC/IEEE 29119-5 - Keyword-Driven Testing (2024).
-- IEEE 730 - Software Quality Assurance Processes (2026).
-
-Tahun edisi, status publikasi, dan penggunaan setiap referensi akan dicatat secara konsisten pada dokumen `ieee-iso-references.md`.
+| Object Under Test | [./01-object-under-test/application-overview.md](./01-object-under-test/application-overview.md) |
+| Feature List | [./01-object-under-test/feature-list.csv](./01-object-under-test/feature-list.csv) |
+| Standards | [./02-standards-and-references/ieee-iso-references.md](./02-standards-and-references/ieee-iso-references.md) |
+| Test Planning | [./03-test-plan/test-plan.md](./03-test-plan/test-plan.md) |
+| Test Design | [./04-test-design/README.md](./04-test-design/README.md) |
+| Test Execution | [./05-test-execution/test-execution-report.md](./05-test-execution/test-execution-report.md) |
+| Bug Management | [./06-bug-management/bug-report.md](./06-bug-management/bug-report.md) |
+| Testing Types | [./07-testing-types/README.md](./07-testing-types/README.md) |
+| Unit Testing | [./07-testing-types/unit-testing.md](./07-testing-types/unit-testing.md) |
+| Performance Testing | [./07-testing-types/performance-testing.md](./07-testing-types/performance-testing.md) |
+| Security Testing | [./07-testing-types/security-testing.md](./07-testing-types/security-testing.md) |
+| Automation Testing | [./08-automation-testing/README.md](./08-automation-testing/README.md) |
+| QA Consultation | [./09-qa-consultation/qa-consultation.md](./09-qa-consultation/qa-consultation.md) |
+| Test Summary | [./10-test-summary/test-summary-report.md](./10-test-summary/test-summary-report.md) |
 
 ## Struktur Repository
 
@@ -239,6 +226,7 @@ TestingQA-Kelompok7/
 │   └── test-plan.md
 │
 ├── 04-test-design/
+│   ├── README.md
 │   ├── test-scenarios.md
 │   ├── test-cases.md
 │   ├── test-data.csv
@@ -253,60 +241,74 @@ TestingQA-Kelompok7/
 │   └── screenshots/
 │
 ├── 07-testing-types/
+│   ├── README.md
+│   ├── black-box-testing.md
+│   ├── white-box-testing.md
+│   ├── unit-testing.md
 │   ├── functional-testing.md
 │   ├── integration-testing.md
-│   ├── regression-testing.md
+│   ├── negative-testing.md
+│   ├── non-functional-testing.md
+│   ├── performance-testing.md
+│   ├── security-testing.md
 │   ├── rbac-testing.md
-│   └── user-acceptance-testing.md
+│   └── regression-testing.md
 │
 ├── 08-automation-testing/
 │   ├── README.md
+│   ├── screenshots/
 │   └── tests/
+│       ├── cypress/
+│       │   ├── cypress.config.js
+│       │   ├── package.json
+│       │   ├── package-lock.json
+│       │   └── e2e/
+│       │       ├── authentication.cy.js
+│       │       ├── journal.cy.js
+│       │       └── rbac.cy.js
+│       │
+│       ├── phpunit/
+│       │   ├── JournalBalanceTest.php
+│       │   └── screenshots/
+│       │       └── phpunit-result.png
+│       │
+│       └── performance/
+│           ├── fams-performance.jmx
+│           └── screenshots/
+│               └── jmeter-summary.png
 │
 ├── 09-qa-consultation/
 │   ├── question.md
-│   ├── qa-consultation.md
-│   └── consultation-evidence/
+│   └── qa-consultation.md
 │
 ├── 10-test-summary/
 │   └── test-summary-report.md
 │
 ├── .gitignore
-│
 └── README.md
 ```
 
-## Status Pengujian
+> `cypress.env.json` tidak disertakan dalam repository karena digunakan untuk menyimpan credential testing.
 
-Status yang digunakan selama test execution:
+## Status Pengujian
 
 | Status | Definisi |
 |---|---|
-| Not Executed | Test case belum dijalankan |
-| Pass | Actual Result sesuai dengan Expected Result |
-| Fail | Actual Result tidak sesuai dengan Expected Result |
-| Blocked | Test case tidak dapat dijalankan karena dependency atau batasan tertentu |
-| Not Applicable | Test case tidak relevan terhadap build atau kondisi pengujian |
+| Pass | Actual Result sesuai dengan Expected Result. |
+| Fail | Actual Result tidak sesuai dengan Expected Result. |
+| Blocked | Pengujian tidak dapat dilanjutkan karena dependency atau kondisi tertentu. |
+| Not Executed | Test Case belum dijalankan. |
 
 ## Defect Classification
 
-Defect diklasifikasikan berdasarkan severity:
-
 | Severity | Keterangan |
 |---|---|
-| Critical | Menyebabkan kerusakan data keuangan, akses tidak sah, atau aplikasi tidak dapat digunakan |
-| High | Fungsi utama akuntansi gagal dan tidak tersedia workaround yang layak |
-| Medium | Fungsi terganggu tetapi masih tersedia workaround |
-| Low | Masalah minor pada tampilan, teks, atau usability |
+| Critical | Menyebabkan kerusakan data keuangan, akses tidak sah, atau aplikasi tidak dapat digunakan. |
+| High | Fungsi utama akuntansi gagal tanpa workaround yang layak. |
+| Medium | Fungsi terganggu tetapi masih tersedia workaround. |
+| Low | Masalah minor pada tampilan, teks, atau usability. |
 
-Contoh defect Critical atau High meliputi:
-
-- Jurnal tidak seimbang dapat diposting.
-- Jurnal pada periode tertutup dapat dibuat atau diposting.
-- Pengguna tanpa permission dapat memposting jurnal.
-- Trial Balance menghasilkan debit dan kredit yang tidak seimbang.
-- Balance Sheet tidak memenuhi persamaan dasar akuntansi akibat kesalahan perhitungan.
-- Jurnal yang telah diposting dapat diubah tanpa kontrol atau audit trail.
+Tiga defect yang ditemukan selama pengujian diklasifikasikan sebagai **Medium** dan seluruhnya telah berstatus **Closed** setelah perbaikan dan retesting.
 
 ## Anggota Kelompok
 
@@ -320,10 +322,11 @@ Contoh defect Critical atau High meliputi:
 ---
 
 **Mata Kuliah:** Testing dan QA Perangkat Lunak  
+**Dosen Pengampu:** Asep Erlan Maulana, S.Kom., M.Kom.  
 **Program Studi:** Teknik Informatika - Semester 7  
 **Universitas:** Universitas Pamulang  
 **Tahun Akademik:** 2026  
 **Objek Pengujian:** Financial Accounting Management System  
-**Perusahaan:** PT Dinamika Solusi Informatika  
+**Organisasi:** PT Dinamika Solusi Informatika  
 
-Proyek ini dilaksanakan untuk keperluan akademik dan pembelajaran. Pengujian pada environment perusahaan dilakukan menggunakan akun, data, dan akses yang telah diizinkan.
+Proyek ini dilaksanakan untuk keperluan akademik dan pembelajaran. Pengujian utama dilakukan pada local development environment menggunakan data khusus pengujian.
