@@ -246,6 +246,8 @@ TestingQA-Kelompok7/
 │   ├── white-box-testing.md
 │   ├── unit-testing.md
 │   ├── functional-testing.md
+│   ├── grey-box-testing.md
+│   ├── http-endpoint-testing.md
 │   ├── integration-testing.md
 │   ├── negative-testing.md
 │   ├── non-functional-testing.md
