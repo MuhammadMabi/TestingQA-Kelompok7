@@ -2,12 +2,13 @@
 
 ## Tujuan
 
-Automation Testing dilakukan untuk mengotomatisasi pengujian FAMS yang bersifat berulang dan memiliki hasil yang dapat diverifikasi secara konsisten.
+Automation Testing dilakukan untuk mengotomatisasi pengujian **Financial Accounting Management System (FAMS)** yang bersifat berulang dan memiliki hasil yang dapat diverifikasi secara konsisten.
 
 Implementasi pengujian otomatis mencakup:
 
 - End-to-End Testing menggunakan Cypress.
 - Unit Testing menggunakan PHPUnit.
+- HTTP Endpoint Testing menggunakan Laravel Feature Testing dengan PHPUnit.
 - Performance Testing menggunakan Apache JMeter.
 
 ## Tools
@@ -16,6 +17,7 @@ Implementasi pengujian otomatis mencakup:
 |---|---|---|
 | Cypress | End-to-End Web Testing | Local Development |
 | PHPUnit | Unit Testing logic Journal Balance | Local Development |
+| Laravel Feature Testing (PHPUnit) | HTTP Endpoint Testing dan Authentication Middleware | Local Development |
 | Apache JMeter 5.6.3 | Performance Testing | Deployment FAMS |
 
 ## Struktur
@@ -27,6 +29,7 @@ Implementasi pengujian otomatis mencakup:
 └── tests/
     ├── cypress/
     │   ├── cypress.config.js
+    │   ├── cypress.env.json.example
     │   ├── package.json
     │   ├── package-lock.json
     │   ├── screenshots/
@@ -40,8 +43,10 @@ Implementasi pengujian otomatis mencakup:
     │
     ├── phpunit/
     │   ├── JournalBalanceTest.php
+    │   ├── HttpEndpointTest.php
     │   └── screenshots/
-    │       └── phpunit-result.png
+    │       ├── phpunit-result.png
+    │       └── http-endpoint-result.png
     │
     └── performance/
         ├── fams-performance.jmx
@@ -73,16 +78,17 @@ File `cypress.env.json` digunakan untuk menyimpan credential testing dan tidak d
 - [RBAC Test](./tests/cypress/e2e/rbac.cy.js)
 - [Cypress Configuration](./tests/cypress/cypress.config.js)
 - [Cypress Dependencies](./tests/cypress/package.json)
+- [Cypress Environment Example](./tests/cypress/cypress.env.json.example)
 
 ### Menjalankan Cypress
 
-Pastikan Node.js dan npm telah tersedia serta FAMS sedang berjalan pada local development environment.
+Pastikan **Node.js dan npm** telah tersedia serta FAMS sedang berjalan pada local development environment.
 
 Masuk ke direktori project Cypress:
 
 `cd 08-automation-testing/tests/cypress`
 
-Install dependency berdasarkan package-lock.json:
+Install dependency berdasarkan `package-lock.json`:
 
 `npm ci`
 
@@ -96,13 +102,24 @@ menjadi:
 
 `cypress.env.json`
 
-Kemudian isi cypress.env.json menggunakan credential akun testing:
-```text
+Pada Windows:
+
+`copy cypress.env.json.example cypress.env.json`
+
+Pada Linux/macOS:
+
+`cp cypress.env.json.example cypress.env.json`
+
+Kemudian isi `cypress.env.json` menggunakan credential akun testing:
+
+```json
 {
   "ADMIN_PASSWORD": "your-admin-testing-password",
   "AUDITOR_PASSWORD": "your-auditor-testing-password"
 }
 ```
+
+File `cypress.env.json` tidak disertakan dalam repository karena berisi credential testing.
 
 Setelah konfigurasi selesai, buka Cypress Test Runner:
 
@@ -123,7 +140,7 @@ Menjalankan seluruh automated test:
 | AT-005 | TC-015 | **Pass** | [RBAC Result](./tests/cypress/screenshots/rbac-result.png) |
 | AT-006 | TC-016 | **Pass** | [RBAC Result](./tests/cypress/screenshots/rbac-result.png) |
 
-Sebanyak **6 dari 6 automated test berhasil dan menghasilkan status Pass**.
+Sebanyak **6 dari 6 automated test berhasil dijalankan** menggunakan Cypress dan seluruhnya menghasilkan status **Pass**.
 
 Automation TC-016 juga digunakan sebagai Regression Testing terhadap perbaikan BUG-001.
 
@@ -133,23 +150,79 @@ Unit Testing menggunakan PHPUnit untuk memverifikasi logic keseimbangan Journal 
 
 | Unit Test ID | Skenario | Result |
 |---|---|---|
-| UT-001 | Total Debit sama dengan Total Credit. | Pass |
-| UT-002 | Total Debit tidak sama dengan Total Credit. | Pass |
+| UT-001 | Total Debit sama dengan Total Credit. | **Pass** |
+| UT-002 | Total Debit tidak sama dengan Total Credit. | **Pass** |
 
-Implementasi dan evidence:
+### Source dan Evidence
 
-- [./tests/phpunit/JournalBalanceTest.php](./tests/phpunit/JournalBalanceTest.php)
-- [./tests/phpunit/screenshots/phpunit-result.png](./tests/phpunit/screenshots/phpunit-result.png)
+- [JournalBalanceTest.php](./tests/phpunit/JournalBalanceTest.php)
+- [PHPUnit Result](./tests/phpunit/screenshots/phpunit-result.png)
 
 Sebanyak **2 dari 2 Unit Test menghasilkan status Pass**.
 
 File PHPUnit pada repository QA merupakan salinan dari test yang dijalankan pada project Laravel FAMS.
 
-## Apache JMeter Performance Testing
+## HTTP Endpoint Testing
 
-Performance Testing dilakukan menggunakan Apache JMeter 5.6.3 terhadap deployment FAMS pada [https://fams.dinamika-si.com](https://fams.dinamika-si.com).
+HTTP Endpoint Testing dilakukan menggunakan **Laravel Feature Testing dengan PHPUnit** untuk memverifikasi respons HTTP dan mekanisme Authentication pada endpoint FAMS.
 
-Konfigurasi:
+Pengujian menggunakan HTTP GET Request terhadap public endpoint dan protected endpoint.
+
+### Scope
+
+| Test ID | Endpoint | Kondisi | Expected Result |
+|---|---|---|---|
+| HTTP-001 | `GET /` | Guest | HTTP 200 OK |
+| HTTP-002 | `GET /login` | Guest | HTTP 200 OK |
+| HTTP-003 | `GET /accounting/dashboard` | Guest | Redirect ke Login |
+| HTTP-004 | `GET /accounting/profile` | Guest | Redirect ke Login |
+| HTTP-005 | `GET /accounting/accounts` | Guest | Redirect ke Login |
+| HTTP-006 | `GET /accounting/journal-entries` | Guest | Redirect ke Login |
+| HTTP-007 | `GET /accounting/general-ledger` | Guest | Redirect ke Login |
+| HTTP-008 | `GET /accounting/reports/trial-balance` | Guest | Redirect ke Login |
+| HTTP-009 | `GET /accounting/reports/profit-loss` | Guest | Redirect ke Login |
+| HTTP-010 | `GET /accounting/reports/balance-sheet` | Guest | Redirect ke Login |
+
+### Metode Pengujian
+
+Pengujian menggunakan **HTTP Response Assertion** melalui Laravel HTTP Test Client.
+
+Assertion yang digunakan meliputi:
+
+- `assertStatus(200)` untuk memverifikasi public endpoint.
+- `assertRedirect(route('login'))` untuk memverifikasi protected endpoint.
+
+Pengujian dilakukan melalui aplikasi Laravel pada local development environment.
+
+### Menjalankan HTTP Endpoint Testing
+
+Jalankan perintah berikut dari root project Laravel FAMS:
+
+`php artisan test tests/Feature/HttpEndpointTest.php`
+
+### Hasil Pengujian
+
+| Metric | Hasil |
+|---|---:|
+| Total Test | 10 |
+| Pass | 10 |
+| Fail | 0 |
+| Assertions | 18 |
+| Duration | 0,77 detik |
+| **Pass Rate** | **100%** |
+
+Seluruh **10 HTTP Endpoint Test berhasil dijalankan dengan 18 assertions** menggunakan PHPUnit.
+
+Hasil pengujian menunjukkan bahwa public endpoint dapat diakses tanpa Authentication, sedangkan protected endpoint mengarahkan pengguna yang belum login ke halaman Login.
+
+Pengujian ini tidak mencakup HTTP POST, PUT, DELETE, maupun validasi permission untuk pengguna yang sudah terautentikasi.
+
+### Source dan Evidence
+
+- [HttpEndpointTest.php](./tests/phpunit/HttpEndpointTest.php)
+- [HTTP Endpoint Result](./tests/phpunit/screenshots/http-endpoint-result.png).
+
+### Konfigurasi
 
 | Komponen | Nilai |
 |---|---|
@@ -158,7 +231,7 @@ Konfigurasi:
 | Iteration | 1 |
 | Total Samples | 20 |
 
-Hasil:
+### Hasil
 
 | Scenario | Samples | Average | Min | Max | Error Rate | Throughput |
 |---|---:|---:|---:|---:|---:|---:|
@@ -166,7 +239,7 @@ Hasil:
 | PT-002 - Application Root | 10 | 713 ms | 208 ms | 4.861 ms | 0.00% | 57.4/min |
 | **Total** | **20** | **573 ms** | **176 ms** | **4.861 ms** | **0.00%** | **1.6/sec** |
 
-Test plan dan evidence:
+### Test Plan dan Evidence
 
 - [./tests/performance/fams-performance.jmx](./tests/performance/fams-performance.jmx)
 - [./tests/performance/screenshots/jmeter-result-tree.png](./tests/performance/screenshots/jmeter-result-tree.png)
@@ -177,11 +250,12 @@ Seluruh **20 samples berhasil diproses dengan Error Rate 0.00%**.
 
 ## Ringkasan Hasil
 
-| Tool | Total | Berhasil | Gagal | Hasil |
-|---|---:|---:|---:|---|
-| Cypress | 6 Automated Test | 6 | 0 | 100% Pass |
-| PHPUnit | 2 Unit Test | 2 | 0 | 100% Pass |
-| Apache JMeter | 20 Samples | 20 | 0 | 0.00% Error |
+| Tool | Pengujian | Total | Berhasil | Gagal | Hasil |
+|---|---|---:|---:|---:|---|
+| Cypress | End-to-End Testing | 6 | 6 | 0 | 100% Pass |
+| PHPUnit | Unit Testing | 2 | 2 | 0 | 100% Pass |
+| PHPUnit | HTTP Feature Testing | 10 | 10 | 0 | 100% Pass |
+| Apache JMeter | Performance Testing | 20 Samples | 20 | 0 | 0.00% Error |
 
 ## Referensi
 
@@ -189,6 +263,7 @@ Seluruh **20 samples berhasil diproses dengan Error Rate 0.00%**.
 - [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
 - [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md)
 - [../07-testing-types/unit-testing.md](../07-testing-types/unit-testing.md)
+- [../07-testing-types/http-endpoint-testing.md](../07-testing-types/http-endpoint-testing.md)
 - [../07-testing-types/performance-testing.md](../07-testing-types/performance-testing.md)
 - [../07-testing-types/security-testing.md](../07-testing-types/security-testing.md)
 - [../07-testing-types/regression-testing.md](../07-testing-types/regression-testing.md)
@@ -196,8 +271,10 @@ Seluruh **20 samples berhasil diproses dengan Error Rate 0.00%**.
 
 ## Kesimpulan
 
-Automation Testing berhasil diterapkan menggunakan Cypress, PHPUnit, dan Apache JMeter.
+Automation Testing dan pengujian berbasis tools berhasil diterapkan menggunakan **Cypress, PHPUnit, dan Apache JMeter**.
 
-Cypress menghasilkan **6 dari 6 Automated Test Pass**, PHPUnit menghasilkan **2 dari 2 Unit Test Pass**, dan Apache JMeter berhasil mengeksekusi **20 samples dengan Error Rate 0.00%**.
+Cypress menghasilkan **6 dari 6 Automated Test Pass**, PHPUnit Unit Testing menghasilkan **2 dari 2 Unit Test Pass**, dan Laravel HTTP Feature Testing menghasilkan **10 dari 10 Test Pass dengan 18 assertions**.
 
-Hasil tersebut menunjukkan skenario yang dipilih dapat dijalankan secara otomatis dan digunakan kembali untuk mendukung Functional Testing, Regression Testing, Unit Testing, dan Performance Testing.
+Performance Testing menggunakan Apache JMeter berhasil mengeksekusi **20 samples dengan Error Rate 0.00%** dan rata-rata response time keseluruhan sebesar **573 ms**.
+
+Hasil tersebut menunjukkan bahwa skenario yang dipilih dapat dijalankan secara otomatis dan digunakan kembali untuk mendukung Functional Testing, Regression Testing, Unit Testing, HTTP Endpoint Testing, dan Performance Testing.
