@@ -4,6 +4,8 @@
 
 Pengujian dilakukan untuk memastikan **Financial Accounting Management System (FAMS)** berjalan sesuai fungsi dan business rules yang ditetapkan, serta menghasilkan proses pencatatan dan laporan keuangan yang sesuai.
 
+Pengujian mencakup validasi fungsi, integrasi data, kontrol akses, performa, dan penerimaan hasil perbaikan oleh pengguna dalam ruang lingkup pengujian akademik.
+
 ## 2. Ruang Lingkup
 
 Pengujian mencakup fitur utama FAMS:
@@ -21,29 +23,44 @@ Pengujian mencakup fitur utama FAMS:
 - Audit Logs
 - Application Settings dan User Profile
 
+Pengujian utama terdiri dari **18 Manual Test Case**, sedangkan pengujian tambahan dilakukan berdasarkan kebutuhan validasi masing-masing metode.
+
 ## 3. Pendekatan dan Metode Pengujian
 
-Pendekatan dan metode yang digunakan meliputi:
+Pengujian FAMS menggunakan beberapa pendekatan dan teknik yang disesuaikan dengan karakteristik fitur serta business rules aplikasi.
 
-- **Black Box Testing**
-- **Grey Box Testing**
-- **White Box Testing**
-- **Unit Testing**
-- **Functional Testing**
-- **Integration Testing**
-- **Negative Testing**
-- **Non-Functional Testing**
-- **Performance Testing**
-- **Security Testing**
-- **Role-Based Access Control Testing**
-- **Regression Testing**
-- **Automation Testing**
+### Pendekatan Pengujian
 
-Teknik seperti **Equivalence Partitioning** dan **Boundary Value Analysis** digunakan pada fitur yang memiliki kelompok data dan batas nilai yang sesuai.
+| Pendekatan | Metode atau Teknik | Penerapan |
+|---|---|---|
+| Black Box Testing | Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, dan Use Case Testing | Validasi input, kondisi, perubahan status, dan alur proses bisnis. |
+| Grey Box Testing | Matrix Testing | Verifikasi konsistensi status Journal Posting antara UI dan database MySQL. |
+| White Box Testing | Code Inspection dan Root Cause Analysis | Analisis source code untuk mengidentifikasi penyebab defect dan melakukan perbaikan. |
 
-## Alur Pengujian (QA Lifecycle)
+### Jenis Pengujian Tambahan
 
-Alur Software Testing & Quality Assurance pada **Financial Accounting Management System (FAMS)** menggambarkan proses pengujian mulai dari perencanaan hingga penyusunan laporan akhir.
+| Testing Type | Metode atau Teknik |
+|---|---|
+| Unit Testing | Positive and Negative Testing menggunakan PHPUnit Assertions |
+| Functional Testing | Requirement-Based Functional Testing |
+| Integration Testing | Data Flow dan Integration Verification |
+| Negative Testing | Invalid Input Testing |
+| Non-Functional Testing | Evaluasi Performance dan Security |
+| Performance Testing | Lightweight Load Testing |
+| Security Testing | Authentication dan Authorization Testing |
+| RBAC Testing | Role-Permission Verification |
+| Regression Testing | Defect-Based Regression Testing |
+| HTTP Endpoint Testing | HTTP Response Assertion |
+| User Acceptance Testing | Business Scenario-Based Testing |
+| Automation Testing | End-to-End Functional Testing |
+
+Metode yang digunakan dipilih berdasarkan skenario pengujian yang relevan. Tidak seluruh teknik yang terdapat dalam materi perkuliahan diterapkan apabila tidak sesuai dengan ruang lingkup pengujian.
+
+Detail metode tersedia pada [Testing Types](../07-testing-types/README.md).
+
+### Alur Pengujian (QA Lifecycle)
+
+Alur Software Testing & Quality Assurance pada FAMS menggambarkan proses pengujian mulai dari perencanaan hingga penyusunan laporan akhir.
 
 ```mermaid
 flowchart TD
@@ -68,27 +85,18 @@ flowchart TD
     E --> L["Final Test Report"]
 ```
 
-### Penjelasan Alur
-
-1. **Test Planning:** Menentukan tujuan, ruang lingkup, metode, dan environment pengujian.
-2. **Test Design:** Menyusun Test Scenario, Test Case, Test Data, dan Traceability Matrix.
-3. **Test Execution:** Menjalankan Test Case dan membandingkan Actual Result dengan Expected Result.
-4. **Defect Reporting:** Mencatat ketidaksesuaian hasil pengujian.
-5. **Bug Fixing:** Melakukan perbaikan berdasarkan defect yang ditemukan.
-6. **Retesting:** Menguji kembali fungsi yang telah diperbaiki.
-7. **Regression Testing:** Memastikan perubahan tidak mengganggu fungsi terkait.
-8. **Test Summary:** Merangkum hasil pengujian dan status defect.
-9. **Final Test Report:** Mendokumentasikan hasil akhir kegiatan QA.
+Diagram menunjukkan bahwa hasil pengujian yang tidak sesuai Expected Result dicatat sebagai defect, diperbaiki, dan diuji kembali sebelum disertakan dalam laporan akhir.
 
 ## 4. Tools Pengujian
 
 | Tool | Penggunaan |
 |---|---|
-| PHPUnit | Unit Testing terhadap logic keseimbangan Journal Entry |
+| PHPUnit | Unit Testing dan HTTP Endpoint Testing melalui Laravel Feature Testing |
 | Cypress | End-to-End Automation Testing |
 | Apache JMeter 5.6.3 | Performance Testing terhadap deployment FAMS |
 | Laravel dan Spatie Permission | Authentication, Authorization, dan RBAC Testing |
-| Google Chrome dan Microsoft Edge | Manual Functional dan Compatibility Testing |
+| MySQL Database Client | Grey Box Testing melalui verifikasi database |
+| Google Chrome dan Microsoft Edge | Manual Functional Testing dan UAT |
 
 ## 5. Test Environment
 
@@ -96,7 +104,7 @@ flowchart TD
 |---|---|
 | Application | Financial Accounting Management System |
 | Primary Environment | Local Development |
-| Deployment | [https://fams.dinamika-si.com](https://fams.dinamika-si.com) |
+| Deployment | [Website FAMS](https://fams.dinamika-si.com) |
 | Platform | Web |
 | Backend | Laravel |
 | Database | MySQL |
@@ -105,51 +113,63 @@ flowchart TD
 | Automation | Cypress dan PHPUnit |
 | Performance Tool | Apache JMeter 5.6.3 |
 
-Manual Testing, Unit Testing, Security Testing, dan Cypress Automation dilakukan pada local development environment.
+Manual Testing, Unit Testing, Grey Box Testing, Security Testing, HTTP Endpoint Testing, dan Cypress Automation dilakukan pada local development environment.
 
-Performance Testing dilakukan secara ringan terhadap deployment FAMS menggunakan 10 virtual users, ramp-up 10 detik, dan 1 iteration.
+Performance Testing dilakukan terhadap deployment FAMS menggunakan 10 virtual users, ramp-up 10 detik, dan 1 iteration.
+
+UAT dilakukan secara internal oleh anggota kelompok yang juga merupakan karyawan PT Dinamika Solusi Informatika sebagai perwakilan pengguna dalam konteks akademik.
 
 ## 6. Kriteria Pengujian
 
 Test Case dinyatakan:
 
-- **Pass** apabila Actual Result sesuai dengan Expected Result.
-- **Fail** apabila Actual Result tidak sesuai dengan Expected Result.
-- **Blocked** apabila pengujian tidak dapat dilakukan karena dependency atau kondisi tertentu.
-- **Not Executed** apabila Test Case belum dijalankan.
+- **Pass:** Actual Result sesuai Expected Result.
+- **Fail:** Actual Result tidak sesuai Expected Result.
+- **Blocked:** Pengujian tidak dapat dilanjutkan karena dependency atau kondisi tertentu.
+- **Not Executed:** Test Case belum dijalankan.
 
-Kriteria Performance Testing yang diamati:
+Kriteria tambahan:
 
-- HTTP request berhasil diproses.
-- Tidak terdapat response HTTP `5xx`.
-- Error Rate diharapkan sebesar `0.00%`.
-- Response time dan throughput dicatat berdasarkan hasil aktual JMeter.
+| Pengujian | Kriteria |
+|---|---|
+| Boundary Value Analysis | Sistem menangani jumlah Journal Entry Lines sesuai batas minimum. |
+| Decision Table Testing | Keputusan Journal Posting sesuai kombinasi permission, status, dan keseimbangan jurnal. |
+| Grey Box Testing | Status Journal Entry pada UI dan database konsisten. |
+| Security Testing | Authentication dan Authorization berjalan sesuai permission. |
+| Unit Testing | Assertions menghasilkan nilai sesuai kondisi pengujian. |
+| HTTP Endpoint Testing | Public endpoint menghasilkan HTTP 200 dan protected endpoint mengarahkan guest ke Login. |
+| Cypress Automation | Automated Test menghasilkan Actual Result sesuai Expected Result. |
+| Performance Testing | HTTP request berhasil diproses, error rate dicatat, serta response time dan throughput dievaluasi. |
+| UAT | Skenario diterima setelah hasil sesuai Expected Result dan memperoleh persetujuan pengguna. |
 
 ## 7. Fokus Pengujian
 
 Pengujian diprioritaskan pada:
 
 - Validasi input dan business rules.
-- Keseimbangan debit dan kredit jurnal.
-- Validasi proses Journal Posting.
-- Perhitungan dan penyajian laporan keuangan.
+- Keseimbangan debit dan kredit Journal Entry.
+- Batas minimum jumlah Journal Entry Lines.
+- Kombinasi kondisi dalam proses Journal Posting.
 - Integrasi Journal, Ledger, dan Financial Reports.
+- Konsistensi data antara UI dan database.
 - Pembatasan akses berdasarkan role dan permission.
-- Route Protection dan Permission Validation.
+- Route Protection dan HTTP Response Validation.
 - Pencatatan aktivitas pada Audit Logs.
-- Response time dan kestabilan deployment FAMS.
-- Regression Testing setelah defect diperbaiki.
+- Response time dan kestabilan deployment.
+- Retesting dan Regression Testing setelah defect diperbaiki.
+- Penerimaan hasil perbaikan melalui UAT internal.
 
-## 8. Hasil Pengujian
+## 8. Dokumentasi Hasil Pengujian
 
-Hasil pengujian didokumentasikan dalam bentuk:
+Hasil pengujian didokumentasikan pada:
 
-- [../04-test-design/test-scenarios.md](../04-test-design/test-scenarios.md)
-- [../04-test-design/test-cases.md](../04-test-design/test-cases.md)
-- [../04-test-design/test-data.csv](../04-test-design/test-data.csv)
-- [../04-test-design/requirements-traceability-matrix.csv](../04-test-design/requirements-traceability-matrix.csv)
-- [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
-- [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md)
-- [../07-testing-types/README.md](../07-testing-types/README.md)
-- [../08-automation-testing/README.md](../08-automation-testing/README.md)
-- [../10-test-summary/test-summary-report.md](../10-test-summary/test-summary-report.md)
+- [Test Scenarios](../04-test-design/test-scenarios.md)
+- [Test Cases](../04-test-design/test-cases.md)
+- [Test Data](../04-test-design/test-data.csv)
+- [Requirements Traceability Matrix](../04-test-design/requirements-traceability-matrix.csv)
+- [Main Test Execution](../05-test-execution/test-execution-report.md)
+- [Additional Test Execution](../05-test-execution/additional-test-execution.md)
+- [Bug Report](../06-bug-management/bug-report.md)
+- [Testing Types](../07-testing-types/README.md)
+- [Automation Testing](../08-automation-testing/README.md)
+- [Test Summary Report](../10-test-summary/test-summary-report.md)
