@@ -1,71 +1,93 @@
 # Testing Types
 
-Folder ini berisi dokumentasi pendekatan, level, dan jenis pengujian yang diterapkan pada **Financial Accounting Management System (FAMS)** berdasarkan Test Scenario, Test Case, Test Execution, defect, serta pengujian tambahan yang dilakukan.
+Folder ini berisi dokumentasi pendekatan, metode, teknik, dan jenis pengujian yang diterapkan pada **Financial Accounting Management System (FAMS)**.
+
+Setiap dokumen menjelaskan tujuan, penerapan metode, hasil pengujian, dan referensi terkait. Hasil eksekusi utama dan tambahan didokumentasikan pada folder `05-test-execution`.
 
 ## Pendekatan Pengujian
 
-| Testing Approach | Dokumentasi | Fokus |
+| Testing Approach | Metode atau Teknik | Dokumentasi |
 |---|---|---|
-| Black Box Testing | [./black-box-testing.md](./black-box-testing.md) | Menguji fungsi berdasarkan input dan output tanpa berfokus pada implementasi internal. |
-| Grey Box Testing | [./grey-box-testing.md](./grey-box-testing.md) | Memverifikasi konsistensi data antara antarmuka aplikasi dan database MySQL. |
-| White Box Testing | [./white-box-testing.md](./white-box-testing.md) | Menganalisis implementasi source code untuk mengidentifikasi penyebab defect dan melakukan perbaikan. |
+| Black Box Testing | Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, dan Use Case Testing. | [Black Box Testing](./black-box-testing.md) |
+| Grey Box Testing | Matrix Testing melalui UI-to-Database Verification. | [Grey Box Testing](./grey-box-testing.md) |
+| White Box Testing | Code Inspection dan Root Cause Analysis terhadap defect. | [White Box Testing](./white-box-testing.md) |
 
 ## Jenis dan Level Pengujian
 
-| Testing Type | Dokumentasi | Fokus |
+| Testing Type | Metode atau Teknik | Dokumentasi |
 |---|---|---|
-| Unit Testing | [./unit-testing.md](./unit-testing.md) | Memverifikasi logic keseimbangan debit dan kredit secara terisolasi menggunakan PHPUnit. |
-| Functional Testing | [./functional-testing.md](./functional-testing.md) | Memastikan fungsi utama aplikasi berjalan sesuai kebutuhan dan business rules. |
-| Integration Testing | [./integration-testing.md](./integration-testing.md) | Memastikan proses Journal, Posting, Ledger, dan Financial Reports saling terintegrasi. |
-| Negative Testing | [./negative-testing.md](./negative-testing.md) | Memastikan sistem menangani input dan kondisi yang tidak valid. |
-| Non-Functional Testing | [./non-functional-testing.md](./non-functional-testing.md) | Mengevaluasi aspek kualitas aplikasi di luar fungsi utama. |
-| Performance Testing | [./performance-testing.md](./performance-testing.md) | Mengukur response time, throughput, dan error rate menggunakan Apache JMeter. |
-| Security Testing | [./security-testing.md](./security-testing.md) | Memverifikasi Authentication, Authorization, Route Protection, dan Permission Validation. |
-| RBAC Testing | [./rbac-testing.md](./rbac-testing.md) | Memastikan akses pengguna sesuai role dan permission. |
-| Regression Testing | [./regression-testing.md](./regression-testing.md) | Memastikan defect telah diperbaiki dan perubahan tidak mengganggu fungsi terkait. |
+| Unit Testing | Positive and Negative Testing menggunakan PHPUnit Assertions. | [Unit Testing](./unit-testing.md) |
+| Functional Testing | Requirement-Based Functional Testing. | [Functional Testing](./functional-testing.md) |
+| Integration Testing | Data Flow dan Integration Verification. | [Integration Testing](./integration-testing.md) |
+| Negative Testing | Invalid Input dan Negative Scenario Testing. | [Negative Testing](./negative-testing.md) |
+| Non-Functional Testing | Evaluasi aspek Performance dan Security. | [Non-Functional Testing](./non-functional-testing.md) |
+| Performance Testing | Lightweight Load Testing menggunakan Apache JMeter. | [Performance Testing](./performance-testing.md) |
+| Security Testing | Authentication dan Authorization Testing. | [Security Testing](./security-testing.md) |
+| RBAC Testing | Role-Permission Verification. | [RBAC Testing](./rbac-testing.md) |
+| Regression Testing | Defect-Based Regression Testing. | [Regression Testing](./regression-testing.md) |
+| HTTP Endpoint Testing | HTTP Response Assertion menggunakan Laravel Feature Testing. | [HTTP Endpoint Testing](./http-endpoint-testing.md) |
+| User Acceptance Testing (UAT) | Business Scenario-Based Testing untuk mengevaluasi kesesuaian aplikasi dengan kebutuhan pengguna. | [UAT Testing](./uat-testing.md) |
 
 ## Tools Pengujian
 
 | Tool | Penggunaan | Implementasi |
 |---|---|---|
 | PHPUnit | Unit Testing | [JournalBalanceTest.php](../08-automation-testing/tests/phpunit/JournalBalanceTest.php) |
+| PHPUnit / Laravel Feature Testing | HTTP Endpoint Testing | [HttpEndpointTest.php](../08-automation-testing/tests/phpunit/HttpEndpointTest.php) |
 | Cypress | End-to-End Automation Testing | [Automation Testing](../08-automation-testing/README.md) |
-| Apache JMeter | Performance Testing | [fams-performance.jmx](../08-automation-testing/tests/performance/fams-performance.jmx) |
+| Apache JMeter 5.6.3 | Performance Testing | [fams-performance.jmx](../08-automation-testing/tests/performance/fams-performance.jmx) |
+| MySQL Database Client | Grey Box Testing | [Grey Box Testing](./grey-box-testing.md) |
+
+## Ringkasan Hasil Pengujian
+
+### Manual Black Box Testing
+
+| Pengujian | Hasil |
+|---|---|
+| Initial Test Execution | 15 Pass, 3 Fail |
+| Final After Retesting | 18/18 Pass |
+| Boundary Value Analysis | 3/3 Pass |
+| Decision Table Testing | 4/4 Pass |
+
+Pengujian awal menemukan **3 defect** yang telah diperbaiki dan dinyatakan Closed setelah retesting.
+
+### Pengujian Tambahan
+
+| Testing Type | Metode Utama | Hasil |
+|---|---|---|
+| Grey Box Testing | Matrix Testing | 1/1 Pass |
+| Security Testing | Authentication & Authorization Testing | 4/4 Pass |
+| Unit Testing | Positive & Negative Testing | 2/2 Pass |
+| HTTP Endpoint Testing | HTTP Response Assertion | 10/10 Pass |
+| Cypress Automation | End-to-End Functional Testing | 6/6 Pass |
+| Performance Testing | Lightweight Load Testing | 20 samples, 0.00% Error |
+
+Hasil pengujian tambahan tidak digabungkan dengan 18 Manual Test Case utama untuk menghindari perhitungan ganda.
+
+UAT tidak dimasukkan dalam rekap hasil Pass karena belum terdapat hasil acceptance formal yang terverifikasi.
 
 ## Evidence
 
-Evidence pengujian tambahan tersedia pada:
+Evidence dan hasil eksekusi tersedia pada:
 
-- **PHPUnit:** [PHPUnit Result](../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png)
-- **JMeter:** [JMeter Summary Report](../08-automation-testing/tests/performance/screenshots/jmeter-summary.png)
-- **Cypress:** [Automation Testing](../08-automation-testing/README.md)
-- **Defect dan Retesting:** [Bug Report](../06-bug-management/bug-report.md)
-
-## Ringkasan Penerapan
-
-Pengujian FAMS mencakup pengujian dari beberapa perspektif:
-
-1. **Black Box Testing** digunakan untuk memverifikasi perilaku aplikasi berdasarkan input dan output.
-2. **Grey Box Testing** digunakan untuk memverifikasi konsistensi data antara antarmuka aplikasi dan database MySQL, khususnya pada proses Journal Posting.
-3. **White Box Testing** digunakan ketika melakukan root cause analysis dan perbaikan source code terhadap defect.
-4. **Unit Testing** menggunakan PHPUnit untuk memverifikasi logic keseimbangan Journal Entry.
-5. **Functional dan Integration Testing** digunakan untuk memverifikasi fungsi serta hubungan antar modul akuntansi.
-6. **Negative Testing** digunakan untuk menguji kondisi seperti credential invalid, duplicate account, closed period, dan unbalanced journal.
-7. **RBAC dan Security Testing** digunakan untuk memverifikasi Authentication, Authorization, Route Protection, role, dan permission. Seluruh 4 Security Test Scenario menghasilkan status Pass.
-8. **Performance Testing** menggunakan Apache JMeter terhadap deployment FAMS dengan 10 virtual users dan menghasilkan 20 samples dengan Error Rate 0.00%.
-9. **Regression Testing** dilakukan setelah perbaikan BUG-001, BUG-002, dan BUG-003.
-10. **Automation Testing** menggunakan Cypress pada 6 Test Case yang dipilih dan seluruh automated test menghasilkan status Pass.
+- [Manual Test Execution](../05-test-execution/test-execution-report.md)
+- [Additional Test Execution](../05-test-execution/additional-test-execution.md)
+- [Bug Report dan Retesting](../06-bug-management/bug-report.md)
+- [Grey Box Evidence](../05-test-execution/screenshots/GT-001-journal-database.png)
+- [PHPUnit Result](../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png)
+- [HTTP Endpoint Result](../08-automation-testing/tests/phpunit/screenshots/http-endpoint-result.png)
+- [Cypress Automation](../08-automation-testing/README.md)
+- [JMeter Summary Report](../08-automation-testing/tests/performance/screenshots/jmeter-summary.png)
 
 ## Referensi Dokumentasi
 
-- [../03-test-plan/test-plan.md](../03-test-plan/test-plan.md)
-- [../04-test-design/test-scenarios.md](../04-test-design/test-scenarios.md)
-- [../04-test-design/test-cases.md](../04-test-design/test-cases.md)
-- [../04-test-design/test-data.csv](../04-test-design/test-data.csv)
-- [../04-test-design/requirements-traceability-matrix.csv](../04-test-design/requirements-traceability-matrix.csv)
-- [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
-- [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md)
-- [../08-automation-testing/README.md](../08-automation-testing/README.md)
-- [../10-test-summary/test-summary-report.md](../10-test-summary/test-summary-report.md)
+- [Test Plan](../03-test-plan/test-plan.md)
+- [Test Scenarios](../04-test-design/test-scenarios.md)
+- [Test Cases](../04-test-design/test-cases.md)
+- [Test Data](../04-test-design/test-data.csv)
+- [Requirements Traceability Matrix](../04-test-design/requirements-traceability-matrix.csv)
+- [Test Execution](../05-test-execution/README.md)
+- [Automation Testing](../08-automation-testing/README.md)
+- [Test Summary Report](../10-test-summary/test-summary-report.md)
 
-Dokumentasi pada folder ini merangkum penerapan setiap jenis pengujian, sedangkan hasil detail, evidence, source test, defect, perbaikan, dan retesting mengacu pada dokumen pengujian terkait.
+Dokumentasi pada folder ini menjelaskan pendekatan dan metode pengujian yang digunakan. Hasil aktual, status, dan evidence lengkap dapat ditelusuri melalui dokumen Test Execution dan Automation Testing.
