@@ -22,6 +22,7 @@ Pengujian tambahan menggunakan metode dan teknik berikut:
 | HTTP Endpoint Testing | HTTP Response Assertion | Laravel Feature Testing dan PHPUnit | Local Development |
 | Automation Testing | End-to-End Functional Testing | Cypress | Local Development |
 | Performance Testing | Lightweight Load Testing | Apache JMeter 5.6.3 | Deployment / Hosting |
+| User Acceptance Testing (UAT) | Business Scenario-Based Testing | Internal User Testing | Local Development |
 
 Metode yang digunakan dipilih berdasarkan skenario pengujian yang benar-benar dilaksanakan.
 
@@ -39,6 +40,7 @@ Detail pendekatan, metode, dan teknik tersedia pada [Testing Types](../07-testin
 | HTTP Endpoint Testing | HTTP-001 sampai HTTP-010 | 10 | 10 | 0 | 100% Pass |
 | Cypress Automation | AT-001 sampai AT-006 | 6 | 6 | 0 | 100% Pass |
 | Performance Testing | PT-001 dan PT-002 | 20 samples | 20 | 0 | 0.00% Error |
+| User Acceptance Testing (UAT) | UAT-001 sampai UAT-003 | 3 | 3 | 0 | 100% Pass, Accepted |
 
 Hasil Performance Testing dihitung berdasarkan jumlah HTTP samples, bukan jumlah Test Case.
 
@@ -240,6 +242,27 @@ Pengujian tidak mencakup Stress Testing maupun Spike Testing.
 - [JMeter Aggregate Report](../08-automation-testing/tests/performance/screenshots/jmeter-aggregate-report.png)
 - [JMeter Results Tree](../08-automation-testing/tests/performance/screenshots/jmeter-result-tree.png)
 
+### 4.7 User Acceptance Testing (UAT)
+
+User Acceptance Testing dilakukan menggunakan metode **Business Scenario-Based Testing** untuk memvalidasi hasil perbaikan defect berdasarkan kebutuhan pengguna.
+
+Pengujian dilakukan secara internal oleh karyawan PT Dinamika Solusi Informatika sebagai perwakilan pengguna dalam konteks akademik.
+
+| UAT ID | Defect ID | Skenario | Actual Result | Status |
+|---|---|---|---|---|
+| UAT-001 | BUG-001 | Auditor mengakses General Journal Draft. | Auditor dapat melihat jurnal Draft tanpa akses Edit, Post, atau Delete. | **Pass** |
+| UAT-002 | BUG-002 | Memilih account sub-parent sebagai parent. | Account sub-parent berhasil dipilih sebagai parent. | **Pass** |
+| UAT-003 | BUG-003 | Memeriksa Audit Logs setelah Journal Posting. | Aktivitas posting tercatat menggunakan action POST. | **Pass** |
+
+Seluruh **3 skenario UAT menghasilkan status Pass dan Accepted** oleh perwakilan pengguna.
+
+Acceptance berlaku pada ruang lingkup pengujian akademik dan bukan sign-off resmi perusahaan untuk penggunaan FAMS di production.
+
+**Dokumentasi:**
+
+- [UAT Testing](../07-testing-types/uat-testing.md)
+- [Bug Report](../06-bug-management/bug-report.md)
+
 ## 5. Ringkasan Hasil
 
 Berdasarkan seluruh pengujian tambahan yang telah dilaksanakan:
@@ -252,6 +275,7 @@ Berdasarkan seluruh pengujian tambahan yang telah dilaksanakan:
 | HTTP Endpoint Testing | HTTP Response Assertion | 10/10 Pass |
 | Cypress Automation | End-to-End Functional Testing | 6/6 Pass |
 | Performance Testing | Lightweight Load Testing | 20 samples, 0.00% Error |
+| User Acceptance Testing | Business Scenario-Based Testing | 3/3 Pass, Accepted |
 
 Hasil tersebut dicatat secara terpisah dari **18 Manual Test Case utama**.
 
@@ -269,6 +293,7 @@ Hasil pengujian menunjukkan bahwa:
 4. **HTTP Endpoint Testing** menggunakan HTTP Response Assertion menghasilkan 10 Test Pass dengan 18 assertions.
 5. **Cypress Automation** menggunakan End-to-End Functional Testing menghasilkan 6 Automated Test Pass.
 6. **Performance Testing** menggunakan Lightweight Load Testing berhasil memproses 20 samples tanpa error.
+7. **User Acceptance Testing** menggunakan Business Scenario-Based Testing menghasilkan 3 skenario Pass dengan status Accepted.
 
 Hasil pengujian tersebut menunjukkan bahwa skenario tambahan yang dipilih telah menghasilkan Actual Result sesuai Expected Result pada environment dan kondisi yang diuji.
 
