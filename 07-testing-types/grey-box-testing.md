@@ -2,19 +2,19 @@
 
 ## Tujuan
 
-Grey Box Testing dilakukan untuk memverifikasi fungsi **Financial Accounting Management System (FAMS)** dengan menggabungkan pengujian dari sisi pengguna dan pengetahuan terhadap struktur internal aplikasi.
+Grey Box Testing dilakukan untuk memverifikasi fungsi **Financial Accounting Management System (FAMS)** dengan menggabungkan pengujian dari perspektif pengguna dan pengetahuan terhadap struktur internal aplikasi.
 
-Pada FAMS, pengujian difokuskan pada validasi konsistensi data antara antarmuka aplikasi dan database MySQL, khususnya setelah proses Journal Posting dilakukan.
+Pada FAMS, pengujian difokuskan pada konsistensi data antara antarmuka aplikasi dan database MySQL setelah proses Journal Posting.
 
 ## Penerapan
 
-Grey Box Testing pada FAMS menggunakan teknik **Matrix Testing** melalui pemetaan hasil pengujian antarmuka aplikasi dengan kondisi data yang tersimpan pada database MySQL.
+Grey Box Testing menggunakan teknik **Matrix Testing** melalui pendekatan UI-to-Database Verification.
 
-Teknik ini diterapkan dengan membandingkan status Journal Entry pada UI dan database untuk memastikan hasil proses Journal Posting tersimpan secara konsisten.
+Teknik ini diterapkan dengan memetakan status Journal Entry yang ditampilkan pada antarmuka aplikasi terhadap nilai yang tersimpan pada database.
 
-| Test ID | Modul | Teknik Pengujian | Skenario |
+| Test ID | Teknik | Modul | Skenario |
 |---|---|---|---|
-| GT-001 | General Journal | Matrix Testing | Memverifikasi konsistensi status Journal Entry setelah posting melalui UI dan database. |
+| GT-001 | Matrix Testing | General Journal | Memverifikasi konsistensi status Journal Entry setelah proses posting. |
 
 ### Langkah Pengujian
 
@@ -31,35 +31,31 @@ Pengujian dilakukan pada **local development environment** menggunakan data khus
 
 ### Matrix Testing
 
-Matrix Testing diterapkan dengan memetakan hasil yang ditampilkan pada antarmuka aplikasi terhadap nilai yang tersimpan pada database.
-
-| Test ID | Kondisi Pengujian | Status UI | Status Database | Expected Result |
+| Test ID | Kondisi | Status UI | Status Database | Expected Result |
 |---|---|---|---|---|
-| GT-001 | Journal Entry setelah proses posting | Posted | `posted` | Status pada UI dan database konsisten. |
+| GT-001 | Setelah Journal Posting | Posted | `posted` | Status UI dan database konsisten. |
 
-Matriks tersebut digunakan untuk memverifikasi kesesuaian status Journal Entry setelah proses posting.
+Matrix Testing digunakan untuk memverifikasi kesesuaian status Journal Entry berdasarkan dua sumber pengamatan, yaitu antarmuka aplikasi dan database.
 
-Penerapan Matrix Testing pada pengujian ini terbatas pada **validasi konsistensi status antara UI dan database**, bukan pengujian seluruh struktur atau relasi database.
+Penerapan teknik ini terbatas pada validasi status Journal Posting dan tidak mencakup seluruh struktur atau relasi database.
 
 ## Hasil Pengujian
 
-| Test ID | Teknik | Expected Result | Actual Result | Status |
-|---|---|---|---|---|
-| GT-001 | Matrix Testing | Status Journal Entry pada UI menunjukkan Posted dan database bernilai `posted`. | Status Journal Entry pada UI menunjukkan Posted dan record jurnal yang sama pada database memiliki status `posted`. | **Pass** |
+| Test ID | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| GT-001 | Status jurnal pada UI menunjukkan Posted dan database bernilai `posted`. | Status Journal Entry pada UI dan record database menunjukkan nilai yang konsisten. | **Pass** |
 
 Hasil pengujian menunjukkan bahwa perubahan status Journal Entry setelah posting telah tersimpan secara konsisten antara antarmuka aplikasi dan database.
 
-Pengujian menggunakan pendekatan Grey Box karena verifikasi dilakukan melalui UI dengan memanfaatkan pengetahuan mengenai struktur penyimpanan data Journal Entry pada database MySQL.
+Evidence pengujian:
 
-### Evidence
-
-- **UI Journal Posting:** [../05-test-execution/screenshots/TC-010-journal-posting.png](../05-test-execution/screenshots/TC-010-journal-posting.png)
-- **Database Validation:** [../05-test-execution/screenshots/GT-001-journal-database.png](../05-test-execution/screenshots/GT-001-journal-database.png)
+- [UI Journal Posting](../05-test-execution/screenshots/TC-010-journal-posting.png)
+- [Database Validation](../05-test-execution/screenshots/GT-001-journal-database.png)
 
 ## Referensi
 
-- [../04-test-design/test-cases.md](../04-test-design/test-cases.md)
-- [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md)
-- [../05-test-execution/additional-test-execution.md](../05-test-execution/additional-test-execution.md)
-- [./integration-testing.md](./integration-testing.md)
-- [./black-box-testing.md](./black-box-testing.md)
+- [Test Cases](../04-test-design/test-cases.md)
+- [Test Execution Report](../05-test-execution/test-execution-report.md)
+- [Additional Test Execution](../05-test-execution/additional-test-execution.md)
+- [Integration Testing](./integration-testing.md)
+- [Black Box Testing](./black-box-testing.md)
