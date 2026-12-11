@@ -2,29 +2,38 @@
 
 ## Tujuan
 
-Integration Testing dilakukan untuk memastikan data dan proses antar modul FAMS terhubung dengan benar.
+Integration Testing dilakukan untuk memastikan data dan proses antar modul Financial Accounting Management System (FAMS) terhubung dengan benar setelah masing-masing fungsi dijalankan.
 
-## Alur yang Diuji
+## Penerapan
 
-### Journal → Posting → General Ledger
+Pengujian dilakukan menggunakan pendekatan skenario integrasi dengan memeriksa aliran data dari satu modul ke modul lainnya.
 
-Journal Entry yang valid dan seimbang diposting, kemudian transaksi diverifikasi pada General Ledger.
+Alur pengujian meliputi:
 
-**Test Case:** TC-007, TC-010, TC-011  
-**Hasil:** Pass
+1. **Journal → Posting → General Ledger**
 
-### Journal → Trial Balance
+   Journal Entry yang valid dan seimbang diposting, kemudian transaksi diverifikasi pada General Ledger.
 
-Posted Journal digunakan dalam perhitungan saldo account pada Trial Balance.
+   Test Case: TC-007, TC-010, TC-011.
 
-**Test Case:** TC-010, TC-012  
-**Hasil:** Pass
+2. **Journal → Trial Balance**
 
-### Posted Journal → Financial Reports
+   Posted Journal digunakan dalam perhitungan saldo account pada Trial Balance.
 
-Transaksi yang telah diposting digunakan sebagai sumber data Profit and Loss dan Balance Sheet.
+   Test Case: TC-010, TC-012.
 
-**Test Case:** TC-010, TC-013, TC-014  
-**Hasil:** Pass
+3. **Posted Journal → Financial Reports**
 
-Hasil pengujian menunjukkan proses utama dari pencatatan jurnal sampai pembentukan laporan keuangan telah terintegrasi dengan baik.
+   Transaksi yang telah diposting digunakan sebagai sumber data Profit and Loss dan Balance Sheet.
+
+   Test Case: TC-010, TC-013, TC-014.
+
+## Hasil Pengujian
+
+Seluruh skenario integrasi yang tercantum memperoleh hasil Pass. Hasil pengujian menunjukkan proses utama dari pencatatan jurnal, posting, hingga pembentukan laporan keuangan telah terintegrasi dengan baik.
+
+## Referensi
+
+- [Test Plan](../03-test-plan/test-plan.md)
+- [Test Cases](../04-test-design/test-cases.md)
+- [Test Execution Report](../05-test-execution/test-execution-report.md)
