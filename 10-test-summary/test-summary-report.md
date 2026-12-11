@@ -2,9 +2,9 @@
 
 ## 1. Tujuan
 
-Dokumen ini merangkum keseluruhan kegiatan **Software Testing & Quality Assurance** pada **Financial Accounting Management System (FAMS)**, mulai dari Test Design, Test Execution, Bug Management, Unit Testing, Retesting, Regression Testing, Automation Testing, Performance Testing, hingga Security Testing.
+Dokumen ini merangkum keseluruhan kegiatan **Software Testing & Quality Assurance** pada **Financial Accounting Management System (FAMS)**, mulai dari Test Planning, Test Design, Test Execution, Bug Management, Retesting, Regression Testing, Automation Testing, hingga pengujian tambahan.
 
-Pengujian utama dilakukan pada **local development environment**, sedangkan Performance Testing dilakukan secara ringan terhadap deployment FAMS.
+Pengujian utama dilakukan pada **local development environment**, sedangkan Performance Testing dilakukan terhadap deployment FAMS menggunakan beban ringan.
 
 ## 2. Ruang Lingkup
 
@@ -37,13 +37,27 @@ Pendekatan dan jenis pengujian yang diterapkan meliputi:
 - Security Testing
 - RBAC Testing
 - Regression Testing
+- HTTP Endpoint Testing
+- User Acceptance Testing
 - Automation Testing
 
-Detail penerapan setiap jenis pengujian tersedia pada [../07-testing-types/README.md](../07-testing-types/README.md).
+Detail metode pengujian tersedia pada [Testing Types](../07-testing-types/README.md).
 
 ## 3. Manual Test Execution
 
-Sebanyak **18 Test Case** telah dieksekusi berdasarkan Test Design yang telah disusun.
+Sebanyak **18 Manual Test Case** telah dieksekusi menggunakan pendekatan Black Box Testing.
+
+Teknik yang digunakan meliputi:
+
+- Equivalence Partitioning
+- State Transition Testing
+- Use Case Testing
+- Boundary Value Analysis
+- Decision Table Testing
+
+Boundary Value Analysis dan Decision Table Testing dilaksanakan sebagai pengujian tambahan di luar 18 Test Case utama.
+
+### Hasil Eksekusi Awal
 
 | Status | Jumlah |
 |---|---:|
@@ -53,31 +67,39 @@ Sebanyak **18 Test Case** telah dieksekusi berdasarkan Test Design yang telah di
 | Not Executed | 0 |
 | **Total** | **18** |
 
-Hasil awal Test Execution menunjukkan **15 Test Case Pass** dan **3 Test Case Fail**, dengan tingkat keberhasilan sebesar:
+**Initial Pass Rate = 15 / 18 × 100% = 83,33%**
 
-**Pass Rate = 15 / 18 × 100% = 83,33%**
+Detail hasil dan evidence tersedia pada [Test Execution Report](../05-test-execution/test-execution-report.md).
 
-Detail hasil dan evidence tersedia pada [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md).
+### Pengujian Teknik Tambahan
+
+| Teknik | Test ID | Total | Pass | Fail |
+|---|---|---:|---:|---:|
+| Boundary Value Analysis | BVA-001 sampai BVA-003 | 3 | 3 | 0 |
+| Decision Table Testing | DT-001 sampai DT-004 | 4 | 4 | 0 |
+| **Total** | | **7** | **7** | **0** |
+
+Seluruh **7 skenario tambahan menghasilkan status Pass**.
+
+Boundary Value Analysis digunakan untuk memverifikasi batas minimum dua Journal Entry Lines, sedangkan Decision Table Testing digunakan untuk memverifikasi kombinasi permission, status jurnal, dan keseimbangan debit/kredit.
 
 ## 4. Defect dan Retesting
 
-Tiga defect ditemukan selama Test Execution.
+Tiga defect ditemukan selama Test Execution awal.
 
-| Defect ID | Test Case | Temuan | Initial Result | Retest | Status |
+| Defect ID | Test Case | Temuan | Severity | Retest | Status |
 |---|---|---|---|---|---|
-| BUG-001 | TC-016 | Auditor tidak dapat melihat General Journal berstatus Draft. | Fail | Pass | Closed |
-| BUG-002 | TC-018 | Sub-parent tidak dapat dipilih sebagai parent pada Chart of Accounts. | Fail | Pass | Closed |
-| BUG-003 | TC-017 | Journal Posting tercatat sebagai `UPDATE` pada Audit Logs. | Fail | Pass | Closed |
+| BUG-001 | TC-016 | Auditor tidak dapat melihat General Journal berstatus Draft. | Medium | Pass | Closed |
+| BUG-002 | TC-018 | Sub-parent tidak dapat dipilih sebagai parent pada Chart of Accounts. | Medium | Pass | Closed |
+| BUG-003 | TC-017 | Journal Posting tercatat sebagai UPDATE pada Audit Logs. | Medium | Pass | Closed |
 
-Perbaikan dilakukan pada kontrol permission General Journal, query Parent Account pada Chart of Accounts, dan action pencatatan Journal Posting pada Audit Logs.
+Perbaikan dilakukan pada kontrol permission General Journal, pemilihan Parent Account pada Chart of Accounts, dan pencatatan action Journal Posting pada Audit Logs.
 
-Setelah perbaikan, **TC-016, TC-017, dan TC-018** dijalankan kembali dan seluruhnya menghasilkan status **Pass**.
+Setelah perbaikan, ketiga Test Case dijalankan kembali dan seluruhnya menghasilkan status **Pass**.
 
-Detail root cause, perbaikan, evidence before/after, dan hasil retesting tersedia pada [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md).
+Detail root cause, perbaikan, evidence before/after, dan retesting tersedia pada [Bug Report](../06-bug-management/bug-report.md).
 
 ## 5. Hasil Setelah Retesting
-
-Setelah seluruh defect diperbaiki dan dilakukan retesting:
 
 | Status | Jumlah |
 |---|---:|
@@ -85,36 +107,75 @@ Setelah seluruh defect diperbaiki dan dilakukan retesting:
 | Fail | 0 |
 | **Total** | **18** |
 
-Hasil akhir pengujian:
-
 **Final Pass Rate = 18 / 18 × 100% = 100%**
 
-Hasil tersebut menunjukkan seluruh Test Case dalam ruang lingkup pengujian menghasilkan Actual Result sesuai dengan Expected Result setelah proses perbaikan dan retesting.
+Hasil tersebut menunjukkan seluruh Test Case utama telah menghasilkan Actual Result sesuai Expected Result setelah proses perbaikan dan retesting.
 
-## 6. Unit Testing
+## 6. Grey Box Testing
 
-Unit Testing dilakukan menggunakan **PHPUnit** untuk memverifikasi logic keseimbangan Journal Entry secara terisolasi.
+Grey Box Testing dilakukan menggunakan teknik **Matrix Testing** melalui UI-to-Database Verification.
 
-| Unit Test | Skenario | Result |
+| Test ID | Skenario | Hasil |
+|---|---|---|
+| GT-001 | Memverifikasi konsistensi status Journal Entry setelah posting antara UI dan database MySQL. | Pass |
+
+Status Journal Entry pada antarmuka aplikasi menunjukkan Posted dan record yang sama pada database memiliki nilai `posted`.
+
+**Hasil: 1/1 Pass.**
+
+Detail dan evidence tersedia pada [Grey Box Testing](../07-testing-types/grey-box-testing.md).
+
+## 7. Unit Testing
+
+Unit Testing dilakukan menggunakan **PHPUnit** dengan teknik Positive and Negative Testing.
+
+| Test ID | Skenario | Hasil |
 |---|---|---|
 | UT-001 | Total Debit = Total Credit | Pass |
 | UT-002 | Total Debit ≠ Total Credit | Pass |
-| **Total** | **2 Unit Tests** | **2 Pass** |
 
-Sebanyak **2 dari 2 Unit Test berhasil (100% Pass)**.
+**Hasil: 2/2 Pass (100%).**
 
-Source Unit Test dan evidence tersedia pada:
+Source dan evidence:
 
-- [../08-automation-testing/tests/phpunit/JournalBalanceTest.php](../08-automation-testing/tests/phpunit/JournalBalanceTest.php).
-- [../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png](../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png).
+- [JournalBalanceTest.php](../08-automation-testing/tests/phpunit/JournalBalanceTest.php)
+- [PHPUnit Result](../08-automation-testing/tests/phpunit/screenshots/phpunit-result.png)
 
-Detail pengujian tersedia pada [../07-testing-types/unit-testing.md](../07-testing-types/unit-testing.md).
+## 8. HTTP Endpoint Testing
 
-## 7. Automation Testing
+HTTP Endpoint Testing dilakukan menggunakan **Laravel Feature Testing dengan PHPUnit**.
 
-Automation Testing dilakukan menggunakan **Cypress** untuk End-to-End Testing terhadap skenario yang stabil dan berulang.
+Metode yang digunakan adalah HTTP Response Assertion melalui `assertStatus()` dan `assertRedirect()`.
 
-| Automation ID | Test Case | Skenario | Result |
+| Kategori | Test ID | Expected Result | Hasil |
+|---|---|---|---|
+| Public Endpoint | HTTP-001, HTTP-002 | HTTP 200 OK | 2 Pass |
+| Protected Endpoint | HTTP-003 sampai HTTP-010 | Redirect ke Login | 8 Pass |
+
+Ringkasan hasil:
+
+| Metric | Hasil |
+|---|---:|
+| Total Test | 10 |
+| Pass | 10 |
+| Fail | 0 |
+| Assertions | 18 |
+| Duration | 0,77 detik |
+| Pass Rate | 100% |
+
+Seluruh **10 HTTP Endpoint Test menghasilkan status Pass dengan 18 assertions**.
+
+Source dan evidence:
+
+- [HTTP Endpoint Testing](../07-testing-types/http-endpoint-testing.md)
+- [HttpEndpointTest.php](../08-automation-testing/tests/phpunit/HttpEndpointTest.php)
+- [HTTP Endpoint Result](../08-automation-testing/tests/phpunit/screenshots/http-endpoint-result.png)
+
+## 9. Automation Testing
+
+Automation Testing dilakukan menggunakan **Cypress** dengan pendekatan End-to-End Functional Testing.
+
+| Automation ID | Test Case | Skenario | Hasil |
 |---|---|---|---|
 | AT-001 | TC-001 | Valid Login | Pass |
 | AT-002 | TC-002 | Invalid Login | Pass |
@@ -122,19 +183,27 @@ Automation Testing dilakukan menggunakan **Cypress** untuk End-to-End Testing te
 | AT-004 | TC-010 | Balanced Journal Posting | Pass |
 | AT-005 | TC-015 | Authorized Access | Pass |
 | AT-006 | TC-016 | Auditor View Draft Journal | Pass |
-| **Total** | **6 Automated Tests** |  | **6 Pass** |
 
-Seluruh **6 automated test berhasil dieksekusi dengan status Pass**, sehingga Automation Testing memperoleh tingkat keberhasilan **100%**.
+**Hasil: 6/6 Pass (100%).**
 
-TC-016 juga digunakan sebagai regression automation setelah perbaikan BUG-001.
+Automation TC-016 juga digunakan sebagai Regression Testing setelah perbaikan BUG-001.
 
-Implementasi dan evidence tersedia pada [../08-automation-testing/README.md](../08-automation-testing/README.md).
+Implementasi dan evidence tersedia pada [Automation Testing](../08-automation-testing/README.md).
 
-## 8. Performance Testing
+## 10. Performance Testing
 
-Performance Testing dilakukan menggunakan **Apache JMeter 5.6.3** terhadap deployment FAMS pada [https://fams.dinamika-si.com](https://fams.dinamika-si.com).
+Performance Testing dilakukan menggunakan **Apache JMeter 5.6.3** dengan metode Lightweight Load Testing terhadap deployment FAMS.
 
-Pengujian menggunakan **10 virtual users**, ramp-up **10 detik**, dan **1 iteration**.
+Konfigurasi:
+
+| Komponen | Nilai |
+|---|---|
+| Virtual Users | 10 |
+| Ramp-Up | 10 detik |
+| Iteration | 1 |
+| Total Samples | 20 |
+
+Hasil pengujian:
 
 | Scenario | Samples | Average | Min | Max | Error Rate | Throughput |
 |---|---:|---:|---:|---:|---:|---:|
@@ -142,37 +211,58 @@ Pengujian menggunakan **10 virtual users**, ramp-up **10 detik**, dan **1 iterat
 | PT-002 - Application Root | 10 | 713 ms | 208 ms | 4.861 ms | 0.00% | 57.4/min |
 | **Total** | **20** | **573 ms** | **176 ms** | **4.861 ms** | **0.00%** | **1.6/sec** |
 
-Seluruh **20 samples berhasil diproses tanpa error**, dengan rata-rata response time keseluruhan sebesar **573 ms** dan Error Rate **0.00%**.
+Seluruh **20 samples berhasil diproses tanpa error** dengan rata-rata response time keseluruhan **573 ms**.
 
-Maximum response time tertinggi sebesar **4.861 ms** tercatat pada Application Root. Pengujian ini merupakan performance test ringan dan tidak digunakan sebagai pengukuran kapasitas maksimum atau stress testing terhadap server.
+Pengujian ini tidak digunakan sebagai pengukuran kapasitas maksimum server atau Stress Testing.
 
-Dokumentasi dan evidence tersedia pada:
+Dokumentasi dan evidence:
 
-- [../07-testing-types/performance-testing.md](../07-testing-types/performance-testing.md).
-- [../08-automation-testing/tests/performance/fams-performance.jmx](../08-automation-testing/tests/performance/fams-performance.jmx).
-- [../08-automation-testing/tests/performance/screenshots/jmeter-summary.png](../08-automation-testing/tests/performance/screenshots/jmeter-summary.png).
+- [Performance Testing](../07-testing-types/performance-testing.md)
+- [JMeter Test Plan](../08-automation-testing/tests/performance/fams-performance.jmx)
+- [JMeter Summary Report](../08-automation-testing/tests/performance/screenshots/jmeter-summary.png)
 
-## 9. Security Testing
+## 11. Security Testing
 
-Security Testing dilakukan untuk memverifikasi mekanisme **Authentication dan Authorization** pada FAMS.
+Security Testing dilakukan menggunakan metode **Authentication dan Authorization Testing**.
 
-Fokus pengujian mencakup:
+Pengujian difokuskan pada Authentication, Authorization, RBAC, Route Protection, dan Permission Validation.
 
-- Authentication pengguna.
-- Penolakan credential yang tidak valid.
-- Authorization berdasarkan role dan permission.
-- Pembatasan Journal Posting.
-- Route Protection.
-- Permission Validation.
-- Role-Based Access Control.
+| Test ID | Skenario | Hasil |
+|---|---|---|
+| ST-001 | Guest mengakses halaman protected. | Pass |
+| ST-002 | Login menggunakan password salah. | Pass |
+| ST-003 | Auditor mencoba melakukan Journal Posting tanpa permission. | Pass |
+| ST-004 | Pengguna tanpa permission mengakses User Management. | Pass |
 
-Security Testing difokuskan pada kontrol akses aplikasi dan tidak mencakup penetration testing atau vulnerability assessment terhadap production environment.
+**Hasil: 4/4 Pass (100%).**
 
-Detail pengujian tersedia pada [../07-testing-types/security-testing.md](../07-testing-types/security-testing.md).
+Pengujian ini tidak mencakup Penetration Testing, Vulnerability Scanning, atau Resilience Testing.
 
-## 10. Regression Testing
+Detail tersedia pada [Security Testing](../07-testing-types/security-testing.md).
 
-Regression Testing dilakukan setelah perbaikan terhadap ketiga defect yang ditemukan.
+## 12. User Acceptance Testing
+
+User Acceptance Testing dilakukan menggunakan metode **Business Scenario-Based Testing**.
+
+UAT dilaksanakan secara internal oleh anggota kelompok yang juga merupakan karyawan PT Dinamika Solusi Informatika sebagai perwakilan pengguna dalam konteks pengujian akademik.
+
+Pengujian difokuskan pada tiga defect yang telah diperbaiki.
+
+| UAT ID | Defect ID | Skenario | Hasil | Acceptance |
+|---|---|---|---|---|
+| UAT-001 | BUG-001 | Auditor dapat melihat General Journal Draft tanpa akses perubahan. | Pass | Accepted |
+| UAT-002 | BUG-002 | Sub-parent dapat dipilih sebagai parent pada Chart of Accounts. | Pass | Accepted |
+| UAT-003 | BUG-003 | Journal Posting tercatat sebagai POST pada Audit Logs. | Pass | Accepted |
+
+**Hasil: 3/3 Pass (100%) dengan status Accepted.**
+
+Acceptance tersebut merupakan penerimaan hasil pengujian internal pada ruang lingkup akademik, bukan sign-off resmi perusahaan untuk penggunaan aplikasi di production.
+
+Detail tersedia pada [UAT Testing](../07-testing-types/uat-testing.md).
+
+## 13. Regression Testing
+
+Regression Testing dilakukan setelah perbaikan terhadap ketiga defect.
 
 | Defect | Test Case | Retest Result | Final Status |
 |---|---|---|---|
@@ -182,45 +272,57 @@ Regression Testing dilakukan setelah perbaikan terhadap ketiga defect yang ditem
 
 Fungsi terkait General Journal, Chart of Accounts, RBAC, dan Audit Logs diperiksa kembali setelah perubahan.
 
-Seluruh defect berhasil diperbaiki dan dinyatakan **Closed**.
+Detail tersedia pada [Regression Testing](../07-testing-types/regression-testing.md).
 
-Detail tersedia pada [../07-testing-types/regression-testing.md](../07-testing-types/regression-testing.md).
-
-## 11. Ringkasan Hasil Akhir
+## 14. Ringkasan Hasil Akhir
 
 | Pengujian | Total | Berhasil | Gagal | Hasil |
 |---|---:|---:|---:|---|
-| Initial Test Execution | 18 Test Case | 15 | 3 | 83,33% Pass |
+| Initial Test Execution | 18 TC | 15 | 3 | 83,33% Pass |
 | Defect Retesting | 3 Retest | 3 | 0 | 100% Pass |
-| Final Test Result | 18 Test Case | 18 | 0 | 100% Pass |
-| PHPUnit | 2 Unit Test | 2 | 0 | 100% Pass |
-| Cypress Automation | 6 Automated Test | 6 | 0 | 100% Pass |
+| Final Test Result | 18 TC | 18 | 0 | 100% Pass |
+| Boundary Value Analysis | 3 Skenario | 3 | 0 | 100% Pass |
+| Decision Table Testing | 4 Skenario | 4 | 0 | 100% Pass |
+| Grey Box Testing | 1 Test | 1 | 0 | 100% Pass |
+| Security Testing | 4 Skenario | 4 | 0 | 100% Pass |
+| PHPUnit Unit Testing | 2 Test | 2 | 0 | 100% Pass |
+| HTTP Endpoint Testing | 10 Test | 10 | 0 | 100% Pass |
+| Cypress Automation | 6 Test | 6 | 0 | 100% Pass |
+| User Acceptance Testing | 3 Skenario | 3 | 0 | 100% Pass, Accepted |
 | JMeter Performance | 20 Samples | 20 | 0 | 0.00% Error |
 | Defect Resolution | 3 Defect | 3 Closed | 0 Open | 100% Closed |
 
-## 12. Dokumentasi Terkait
+Jumlah pada tabel merupakan hasil dari aktivitas pengujian yang berbeda dan tidak dijumlahkan sebagai Test Case unik.
+
+Sebagian pengujian tambahan menggunakan skenario yang berkaitan dengan 18 Manual Test Case utama.
+
+## 15. Dokumentasi Terkait
 
 | Tahap | Dokumentasi |
 |---|---|
-| Object Under Test | [../01-object-under-test/application-overview.md](../01-object-under-test/application-overview.md) |
-| Test Plan | [../03-test-plan/test-plan.md](../03-test-plan/test-plan.md) |
-| Test Design | [../04-test-design/README.md](../04-test-design/README.md) |
-| Test Execution | [../05-test-execution/test-execution-report.md](../05-test-execution/test-execution-report.md) |
-| Bug Management | [../06-bug-management/bug-report.md](../06-bug-management/bug-report.md) |
-| Testing Types | [../07-testing-types/README.md](../07-testing-types/README.md) |
-| Automation Testing | [../08-automation-testing/README.md](../08-automation-testing/README.md) |
-| QA Consultation | [../09-qa-consultation/qa-consultation.md](../09-qa-consultation/qa-consultation.md) |
+| Object Under Test | [Application Overview](../01-object-under-test/application-overview.md) |
+| Test Plan | [Test Plan](../03-test-plan/test-plan.md) |
+| Test Design | [Test Design](../04-test-design/README.md) |
+| Test Execution | [Test Execution](../05-test-execution/README.md) |
+| Main Execution | [Test Execution Report](../05-test-execution/test-execution-report.md) |
+| Additional Execution | [Additional Test Execution](../05-test-execution/additional-test-execution.md) |
+| Bug Management | [Bug Report](../06-bug-management/bug-report.md) |
+| Testing Types | [Testing Types](../07-testing-types/README.md) |
+| Automation Testing | [Automation Testing](../08-automation-testing/README.md) |
+| QA Consultation | [QA Consultation](../09-qa-consultation/qa-consultation.md) |
 
-## 13. Kesimpulan
+## 16. Kesimpulan
 
-Berdasarkan seluruh proses **Software Testing & Quality Assurance** yang dilakukan, fungsi utama **Financial Accounting Management System (FAMS)** telah diuji melalui **18 Test Case**.
+Berdasarkan kegiatan **Software Testing & Quality Assurance** pada Financial Accounting Management System (FAMS), sebanyak **18 Manual Test Case utama** telah dieksekusi.
 
-Pada Test Execution awal ditemukan **3 defect**, sehingga hasil awal adalah **15 Pass dan 3 Fail dengan Pass Rate 83,33%**. Seluruh defect kemudian diperbaiki dan dilakukan retesting hingga menghasilkan **18 dari 18 Test Case Pass**.
+Pengujian awal menghasilkan **15 Pass dan 3 Fail** dengan Pass Rate **83,33%**. Setelah perbaikan dan retesting terhadap tiga defect, hasil akhir menjadi **18 dari 18 Test Case Pass**.
 
-Unit Testing menggunakan PHPUnit menghasilkan **2 dari 2 Unit Test Pass**, sedangkan End-to-End Automation Testing menggunakan Cypress menghasilkan **6 dari 6 Automated Test Pass**.
+Pengujian tambahan menggunakan Boundary Value Analysis, Decision Table Testing, Grey Box Testing, Security Testing, PHPUnit, HTTP Endpoint Testing, Cypress, dan Apache JMeter memberikan evidence tambahan terhadap fungsi, validasi data, kontrol akses, konsistensi database, serta performa aplikasi.
 
-Performance Testing menggunakan Apache JMeter terhadap deployment FAMS berhasil mengeksekusi **20 samples dengan Error Rate 0.00%** dan rata-rata response time keseluruhan **573 ms**.
+User Acceptance Testing juga dilakukan secara internal terhadap tiga defect yang telah diperbaiki, dengan hasil **3/3 Pass dan Accepted** oleh perwakilan pengguna dalam konteks akademik.
 
-Security Testing juga dilakukan dengan fokus pada Authentication, Authorization, RBAC, Route Protection, dan Permission Validation.
+Seluruh defect awal telah diperbaiki dan berstatus **Closed**.
 
-Berdasarkan ruang lingkup pengujian yang telah dilakukan, seluruh Test Case yang dirancang telah memenuhi Expected Result setelah proses perbaikan dan retesting. Hasil pengujian ini berlaku terhadap skenario dan environment yang diuji dan tidak menyatakan bahwa aplikasi sepenuhnya bebas dari defect di luar ruang lingkup pengujian.
+Berdasarkan ruang lingkup pengujian yang dilakukan, seluruh skenario yang telah dinyatakan selesai menghasilkan Actual Result sesuai Expected Result.
+
+Hasil pengujian berlaku pada skenario dan environment yang diuji serta tidak menyatakan bahwa aplikasi sepenuhnya bebas dari defect di luar ruang lingkup pengujian.
