@@ -4,18 +4,18 @@
 
 HTTP Endpoint Testing dilakukan untuk memverifikasi respons HTTP dan mekanisme Authentication pada endpoint **Financial Accounting Management System (FAMS)**.
 
-Pengujian menggunakan **Laravel Feature Testing dengan PHPUnit** untuk mengirim HTTP GET Request dan memvalidasi respons aplikasi berdasarkan status HTTP serta mekanisme redirect pada endpoint yang memerlukan Authentication.
+Pengujian menggunakan Laravel Feature Testing dengan PHPUnit untuk memastikan public endpoint dapat diakses oleh guest, sedangkan protected endpoint memerlukan Authentication.
 
 ## Penerapan
 
-HTTP Endpoint Testing dilakukan secara otomatis menggunakan Laravel HTTP Test Client pada **local development environment**.
+HTTP Endpoint Testing menggunakan teknik **HTTP Response Assertion** melalui Laravel HTTP Test Client.
 
-Pengujian difokuskan pada dua kategori endpoint:
+Assertion yang digunakan meliputi:
 
-- **Public Endpoint:** Endpoint yang dapat diakses tanpa Authentication.
-- **Protected Endpoint:** Endpoint yang memerlukan Authentication sebelum pengguna dapat mengakses halaman.
+- `assertStatus(200)` untuk memverifikasi respons public endpoint.
+- `assertRedirect(route('login'))` untuk memverifikasi pengalihan guest dari protected endpoint.
 
-Teknik yang digunakan adalah **HTTP Response Assertion**, yaitu membandingkan respons aktual dengan Expected Result menggunakan `assertStatus()` dan `assertRedirect()`.
+### Test Scenario
 
 | Test ID | Endpoint | Kondisi | Expected Result |
 |---|---|---|---|
@@ -30,26 +30,20 @@ Teknik yang digunakan adalah **HTTP Response Assertion**, yaitu membandingkan re
 | HTTP-009 | `GET /accounting/reports/profit-loss` | Guest | Redirect ke Login |
 | HTTP-010 | `GET /accounting/reports/balance-sheet` | Guest | Redirect ke Login |
 
-Pengujian dijalankan melalui terminal pada root project Laravel FAMS menggunakan perintah:
+Pengujian dilakukan secara otomatis pada local development environment menggunakan Laravel Feature Testing.
+
+Perintah eksekusi:
 
 `php artisan test tests/Feature/HttpEndpointTest.php`
 
 ## Hasil Pengujian
 
-| Test ID | Pengujian | Actual Result | Status |
+| Kategori | Test ID | Expected Result | Hasil |
 |---|---|---|---|
-| HTTP-001 | Guest mengakses Landing Page | HTTP 200 OK | **Pass** |
-| HTTP-002 | Guest mengakses Login Page | HTTP 200 OK | **Pass** |
-| HTTP-003 | Guest mengakses Dashboard | Redirect ke Login | **Pass** |
-| HTTP-004 | Guest mengakses Profile | Redirect ke Login | **Pass** |
-| HTTP-005 | Guest mengakses Chart of Accounts | Redirect ke Login | **Pass** |
-| HTTP-006 | Guest mengakses General Journal | Redirect ke Login | **Pass** |
-| HTTP-007 | Guest mengakses General Ledger | Redirect ke Login | **Pass** |
-| HTTP-008 | Guest mengakses Trial Balance | Redirect ke Login | **Pass** |
-| HTTP-009 | Guest mengakses Profit and Loss | Redirect ke Login | **Pass** |
-| HTTP-010 | Guest mengakses Balance Sheet | Redirect ke Login | **Pass** |
+| Public Endpoint | HTTP-001, HTTP-002 | HTTP 200 OK | 2 Pass |
+| Protected Endpoint | HTTP-003 sampai HTTP-010 | Redirect ke Login | 8 Pass |
 
-Ringkasan hasil eksekusi:
+Ringkasan hasil:
 
 | Metric | Hasil |
 |---|---:|
@@ -60,16 +54,16 @@ Ringkasan hasil eksekusi:
 | Duration | 0,77 detik |
 | **Pass Rate** | **100%** |
 
-Seluruh **10 HTTP Endpoint Test berhasil dijalankan dengan 18 assertions** menggunakan PHPUnit.
+Seluruh **10 HTTP Endpoint Test berhasil dijalankan dengan 18 assertions**.
 
-Hasil pengujian menunjukkan bahwa public endpoint dapat diakses tanpa Authentication, sedangkan protected endpoint mengarahkan pengguna yang belum login ke halaman Login.
+Hasil pengujian menunjukkan bahwa public endpoint dapat diakses tanpa Authentication, sedangkan protected endpoint mengarahkan guest ke halaman Login.
 
-Pengujian ini berfokus pada HTTP GET Request dan Authentication Middleware. Pengujian tidak mencakup HTTP POST, PUT, DELETE, maupun validasi permission untuk pengguna yang sudah terautentikasi.
+Pengujian ini terbatas pada HTTP GET Request dan Authentication Middleware. Pengujian tidak mencakup POST, PUT, DELETE, maupun validasi permission pengguna yang sudah login.
 
 ## Referensi
 
-- [../08-automation-testing/tests/phpunit/HttpEndpointTest.php](../08-automation-testing/tests/phpunit/HttpEndpointTest.php)
-- [../08-automation-testing/tests/phpunit/screenshots/http-endpoint-result.png](../08-automation-testing/tests/phpunit/screenshots/http-endpoint-result.png)
-- [../03-test-plan/test-plan.md](../03-test-plan/test-plan.md)
-- [./security-testing.md](./security-testing.md)
-- [../08-automation-testing/README.md](../08-automation-testing/README.md)
+- [Additional Test Execution](../05-test-execution/additional-test-execution.md)
+- [HttpEndpointTest.php](../08-automation-testing/tests/phpunit/HttpEndpointTest.php)
+- [HTTP Endpoint Result](../08-automation-testing/tests/phpunit/screenshots/http-endpoint-result.png)
+- [Security Testing](./security-testing.md)
+- [Automation Testing](../08-automation-testing/README.md)
