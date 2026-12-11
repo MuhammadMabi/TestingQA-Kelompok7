@@ -61,10 +61,13 @@ Pengujian awal menemukan **3 defect** yang telah diperbaiki dan dinyatakan Close
 | HTTP Endpoint Testing | HTTP Response Assertion | 10/10 Pass |
 | Cypress Automation | End-to-End Functional Testing | 6/6 Pass |
 | Performance Testing | Lightweight Load Testing | 20 samples, 0.00% Error |
+| User Acceptance Testing (UAT) | Business Scenario-Based Testing | 3/3 Pass, Accepted |
 
 Hasil pengujian tambahan tidak digabungkan dengan 18 Manual Test Case utama untuk menghindari perhitungan ganda.
 
-UAT tidak dimasukkan dalam rekap hasil Pass karena belum terdapat hasil acceptance formal yang terverifikasi.
+UAT dilaksanakan secara internal oleh perwakilan pengguna dalam konteks pengujian akademik. Seluruh 3 skenario menghasilkan status **Pass dan Accepted**.
+
+Acceptance tersebut tidak dinyatakan sebagai sign-off resmi perusahaan untuk penggunaan FAMS di production.
 
 ## Evidence
 
