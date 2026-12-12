@@ -1,4 +1,4 @@
-/02-standards-and-references/*.pdf
+# /02-standards-and-references/*.pdf
 /.trash
 node_modules/
 cypress.env.json
