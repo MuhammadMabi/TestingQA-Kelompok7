@@ -151,7 +151,52 @@ Seluruh defect berhasil diperbaiki dan Test Case terkait telah dijalankan kembal
 
 Hasil retesting menunjukkan **3 dari 3 defect berhasil diperbaiki**, sehingga seluruh defect berstatus **Closed**.
 
-## 5. Kesimpulan
+## 5. Verifikasi Lanjutan Setelah Perbaikan
+
+Setelah defect diperbaiki dan **retesting** pada test case terkait menghasilkan **Pass**, verifikasi dilanjutkan dengan **Regression Testing** dan **Integration Testing**. Kedua pengujian ini memiliki tujuan berbeda:
+
+- **Retesting:** memastikan defect yang ditemukan sebelumnya sudah diperbaiki.
+- **Regression Testing:** memastikan perubahan kode tidak merusak fungsi yang sebelumnya berjalan dengan benar.
+- **Integration Testing:** memastikan hubungan dan aliran data antarfitur/modul tetap berjalan sesuai aturan bisnis.
+
+### 5.1 Regression Testing
+
+Regression Testing dilakukan untuk memeriksa dampak perbaikan terhadap fungsi lain yang berhubungan dengan defect.
+
+| Defect | Area yang Perlu Diverifikasi | Tujuan Pemeriksaan |
+|---|---|---|
+| BUG-001 | General Journal, akses View/Edit, RBAC | Perubahan tombol View untuk Auditor tidak mengubah izin Edit pengguna lain atau membuka akses tidak sah. |
+| BUG-002 | Chart of Accounts, pemilihan Parent Account, struktur hierarki akun | Perluasan pilihan parent tidak mengganggu pembuatan akun dan konsistensi hierarki. |
+| BUG-003 | Journal Posting dan Audit Logs | Perubahan action menjadi POST tidak mengganggu pencatatan aktivitas lain, termasuk UPDATE biasa. |
+
+Dokumentasi pengujian dan hasilnya: **[Regression Testing](../07-testing-types/regression-testing.md)**.
+
+### 5.2 Integration Testing
+
+Integration Testing digunakan untuk memverifikasi interaksi antarbagian sistem yang terdampak perubahan.
+
+| Defect | Integrasi yang Diverifikasi | Fokus Pemeriksaan |
+|---|---|---|
+| BUG-001 | Role/Permission ↔ General Journal | Hak akses Auditor diterapkan konsisten pada tampilan dan tindakan jurnal. |
+| BUG-002 | Chart of Accounts ↔ Relasi Parent-Child | Pilihan parent pada form sesuai dengan relasi akun yang disimpan. |
+| BUG-003 | Journal Posting ↔ Audit Logs | Aksi posting menghasilkan pencatatan log dengan jenis aktivitas yang sesuai. |
+
+Dokumentasi pengujian dan hasilnya: **[Integration Testing](../07-testing-types/integration-testing.md)**.
+
+> **Catatan evidence:** Tabel di atas menjelaskan cakupan verifikasi yang relevan dengan masing-masing perbaikan, bukan menambahkan angka hasil pengujian baru. Status dan bukti eksekusi Regression/Integration Testing mengikuti dokumen pengujian masing-masing.
+
+### 5.3 Alur Penutupan Defect
+
+1. Defect ditemukan pada initial test execution.
+2. Root cause dianalisis dan perbaikan diterapkan.
+3. Test case terkait dijalankan ulang (**retesting**).
+4. Dilakukan pemeriksaan dampak perubahan (**regression testing**).
+5. Dilakukan pemeriksaan integrasi modul terkait (**integration testing**).
+6. Hasil dan evidence dicatat dalam dokumen pengujian, kemudian defect ditutup sesuai hasil verifikasi.
+
+Untuk tiga defect pada laporan ini, **retesting telah menghasilkan 3/3 Pass dan status defect Closed**. Detail verifikasi tambahan dapat ditelusuri melalui tautan di atas.
+
+## 6. Kesimpulan
 
 Sebanyak **3 defect** ditemukan pada tahap Test Execution yang berkaitan dengan akses General Journal, struktur Chart of Accounts, dan pencatatan Audit Logs.
 
@@ -159,4 +204,4 @@ Perbaikan dilakukan pada kontrol tampilan berdasarkan permission, query Parent A
 
 Setelah perbaikan, **TC-016, TC-017, dan TC-018** dijalankan kembali dan seluruhnya menghasilkan status **Pass**.
 
-Dengan demikian, seluruh defect yang tercatat pada Bug Management telah berhasil diperbaiki dan ditutup.
+Dengan demikian, seluruh defect yang tercatat pada Bug Management telah berhasil diperbaiki dan ditutup. Pemeriksaan dampak perubahan dan integrasi modul terkait dijabarkan pada bagian Regression Testing dan Integration Testing beserta tautan dokumentasinya.
