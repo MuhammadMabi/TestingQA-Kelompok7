@@ -68,7 +68,7 @@ Penerapan Matrix Testing terbatas pada validasi konsistensi status Journal Posti
 
 - [Grey Box Testing](../07-testing-types/grey-box-testing.md)
 - [Journal Posting Evidence](./screenshots/TC-010-journal-posting.png)
-- [Database Validation Evidence](../07-testing-types/screenshots/GT-001-journal-database.png)
+- [Database Validation Evidence](../05-test-execution/screenshots/GT-001-journal-database.png)
 
 ### 4.2 Security Testing
 
