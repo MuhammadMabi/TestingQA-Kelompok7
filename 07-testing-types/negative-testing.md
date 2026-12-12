@@ -33,9 +33,8 @@ Hasil negatif dinyatakan Pass apabila sistem menolak kondisi invalid sesuai atur
 
 ## Referensi
 
-- [Test Plan](../01-test-plan/test-plan.md)
-- [Test Scenarios](../03-test-design/test-scenarios.md)
-- [Test Cases](../03-test-design/test-cases.md)
-- [Test Execution Matrix](../05-test-execution/test-execution-matrix.md)
+- [Test Plan](../03-test-plan/test-plan.md)
+- [Test Scenarios](../04-test-design/test-scenarios.md)
+- [Test Cases](../04-test-design/test-cases.md)
 - [Test Execution Report](../05-test-execution/test-execution-report.md)
 - [Bug Report](../06-bug-management/bug-report.md)
