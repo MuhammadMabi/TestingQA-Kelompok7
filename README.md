@@ -16,6 +16,51 @@ Pengujian utama dilakukan pada **local development environment** menggunakan dat
 
 **Deployment:** [FAMS - PT Dinamika Solusi Informatika](https://fams.dinamika-si.com)
 
+## Alur Proses Software Testing & QA
+
+Diagram ini memandu dosen menelusuri proses dari perencanaan hingga kesimpulan. Jalur **Fail** kembali ke eksekusi setelah perbaikan dan retesting.
+
+```mermaid
+flowchart TD
+ A[01 Object Under Test] --> B[02 Standards & References]
+ B --> C[03 Test Planning]
+ C --> D[04 Test Design]
+ D --> E[05 Test Execution]
+ E --> F{Pass?}
+ F -->|Tidak| G[06 Bug Management]
+ G --> H[Fix & Retest]
+ H --> E
+ F -->|Ya| I[07 Testing Types]
+ I --> J[08 Automation Testing]
+ J --> K[09 QA Consultation]
+ K --> L[10 Test Summary]
+ classDef step fill:#e9f2ff,stroke:#3765a8,color:#162d50;
+ classDef issue fill:#ffe8e8,stroke:#b34b4b,color:#5a1d1d;
+ class A,B,C,D,E,I,J,K,L step;
+ class G,H issue;
+```
+
+### Navigasi Interaktif Tahapan
+
+Klik setiap tautan berikut untuk langsung membuka dokumentasi dan evidence terkait di GitHub:
+
+1. **[01. Object Under Test](./01-object-under-test/application-overview.md)**: objek, fitur, dan business rules. [Feature List](./01-object-under-test/feature-list.csv).
+2. **[02. Standards & References](./02-standards-and-references/ieee-iso-references.md)**: acuan standar pengujian.
+3. **[03. Test Planning](./03-test-plan/test-plan.md)**: scope, strategi, lingkungan, dan kriteria.
+4. **[04. Test Design](./04-test-design/README.md)**: skenario, test case, data uji, dan traceability.
+5. **[05. Test Execution](./05-test-execution/README.md)**: pelaksanaan dan pencatatan hasil. [Hasil utama](./05-test-execution/test-execution-report.md) · [Hasil tambahan](./05-test-execution/additional-test-execution.md).
+6. **[06. Bug Management](./06-bug-management/bug-report.md)**: temuan, perbaikan, dan retesting.
+7. **[07. Testing Types](./07-testing-types/README.md)**: metode dan jenis pengujian, termasuk security dan UAT.
+8. **[08. Automation Testing](./08-automation-testing/README.md)**: Cypress, PHPUnit, HTTP endpoint, JMeter, dan evidence.
+9. **[09. QA Consultation](./09-qa-consultation/qa-consultation.md)**: dokumentasi konsultasi QA.
+10. **[10. Test Summary](./10-test-summary/test-summary-report.md)**: hasil akhir dan kesimpulan.
+
+**Jejak hasil:** Initial manual execution **15 Pass / 3 Fail** dari 18 test case. Ketiga defect diperbaiki dan lulus retesting sehingga hasil akhir **18/18 Pass**. UAT internal untuk tiga skenario terkait defect: **3/3 Pass, Accepted** dalam lingkup akademik.
+
+> **Catatan:** Diagram Mermaid memvisualisasikan alur; tautan di bawah diagram menyediakan navigasi yang dapat diklik di GitHub tanpa bergantung pada dukungan klik node Mermaid.
+
+---
+
 ## Objek Pengujian
 
 | Informasi | Keterangan |
